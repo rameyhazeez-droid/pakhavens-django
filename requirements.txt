@@ -1,0 +1,10 @@
+Django>=5.1,<6.2
+gunicorn
+whitenoise
+dj-database-url
+psycopg[binary]
+python-dotenv
+Pillow
+cloudinary
+django-cloudinary-storage
+requests

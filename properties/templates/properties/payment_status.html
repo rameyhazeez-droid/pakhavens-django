@@ -1,0 +1,146 @@
+{% extends 'properties/basic.html' %}
+{% block title %}Booking &amp; Payment Status | {{ inquiry.tracking_id }} | PakHavens{% endblock %}
+
+{% block extra_css %}
+<style>
+  .status-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 16px;
+    background: #fff;
+  }
+  .tracking-box {
+    background-color: rgba(1, 65, 28, 0.05);
+    border: 1.5px dashed var(--pk-green);
+    border-radius: 12px;
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4 my-md-5 px-3">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+      <div class="status-card shadow-sm p-3 p-md-4">
+
+        <!-- Dynamic Status Header -->
+        <div class="text-center pb-3 mb-3 border-bottom">
+          {% if not success and inquiry.token_amount > 0 and not inquiry.is_paid %}
+            <div class="text-danger mb-2"><i class="fa-solid fa-circle-xmark fa-3x"></i></div>
+            <span class="badge bg-danger mb-2">PAYMENT UNSUCCESSFUL</span>
+            <h1 class="h4 fw-bold text-dark mb-1">Token Payment Was Not Completed</h1>
+            <p class="small text-muted mb-0">
+              Your inquiry has been saved, but the online token transaction did not go through.
+            </p>
+          {% elif inquiry.is_paid %}
+            <div class="text-success mb-2"><i class="fa-solid fa-circle-check fa-3x"></i></div>
+            <span class="badge bg-success mb-2">TOKEN PAYMENT RECEIVED</span>
+            <h1 class="h4 fw-bold text-pk-green mb-1">Plot / Property Hold Confirmed!</h1>
+            <p class="small text-muted mb-0">
+              Thank you, <strong>{{ inquiry.full_name }}</strong>. Your refundable token deposit has been logged and our advisor will contact you shortly.
+            </p>
+          {% else %}
+            <div class="text-success mb-2"><i class="fa-solid fa-calendar-check fa-3x"></i></div>
+            <span class="badge bg-pk-green mb-2">FREE SITE VISIT BOOKED</span>
+            <h1 class="h4 fw-bold text-pk-green mb-1">Visit &amp; Inquiry Request Confirmed!</h1>
+            <p class="small text-muted mb-0">
+              Thank you, <strong>{{ inquiry.full_name }}</strong>. Our property consultant will call you on <strong>{{ inquiry.phone }}</strong> to confirm your visit.
+            </p>
+          {% endif %}
+        </div>
+
+        <!-- Tracking ID Box with Copy Button -->
+        <div class="tracking-box p-3 text-center mb-4">
+          <div class="small text-uppercase fw-bold text-muted mb-1">Your Application Tracking ID</div>
+          <div class="d-flex align-items-center justify-content-center gap-2">
+            <span class="h4 fw-bold text-pk-green mb-0 font-monospace" id="trackingIdText">{{ inquiry.tracking_id }}</span>
+            <button type="button" class="btn btn-outline-success btn-sm" id="copyTrackBtn" title="Copy Tracking ID">
+              <i class="fa-regular fa-copy"></i> Copy
+            </button>
+          </div>
+          <div class="small text-muted mt-1">Save this ID along with your phone number to check live updates anytime.</div>
+        </div>
+
+        <!-- Receipt & Booking Summary -->
+        <h6 class="fw-bold text-dark mb-2">Booking Summary</h6>
+        <div class="list-group list-group-flush small border rounded-3 mb-4">
+          <div class="list-group-item d-flex justify-content-between py-2">
+            <span class="text-muted">Property</span>
+            <span class="fw-semibold text-dark text-end">{{ inquiry.property.title }}</span>
+          </div>
+          <div class="list-group-item d-flex justify-content-between py-2">
+            <span class="text-muted">Location</span>
+            <span class="text-dark text-end">
+              {% if inquiry.property.society %}{{ inquiry.property.society.name }}, {% endif %}{{ inquiry.property.city.name }}
+            </span>
+          </div>
+          <div class="list-group-item d-flex justify-content-between py-2">
+            <span class="text-muted">Applicant Name</span>
+            <span class="text-dark">{{ inquiry.full_name }}</span>
+          </div>
+          <div class="list-group-item d-flex justify-content-between py-2">
+            <span class="text-muted">Phone / WhatsApp</span>
+            <span class="text-dark">{{ inquiry.phone }}</span>
+          </div>
+          {% if inquiry.preferred_visit_date %}
+          <div class="list-group-item d-flex justify-content-between py-2">
+            <span class="text-muted">Preferred Visit Date</span>
+            <span class="fw-semibold text-dark">{{ inquiry.preferred_visit_date }}</span>
+          </div>
+          {% endif %}
+          <div class="list-group-item d-flex justify-content-between py-2 bg-light">
+            <span class="fw-bold text-dark">Token Paid</span>
+            <span class="fw-bold text-pk-green">
+              {% if inquiry.is_paid %}PKR {{ inquiry.token_amount }}{% elif inquiry.token_amount > 0 %}PKR 0 (Unpaid — PKR {{ inquiry.token_amount }} Pending){% else %}PKR 0 (Free Visit){% endif %}
+            </span>
+          </div>
+          {% if inquiry.jazzcash_txn_ref %}
+          <div class="list-group-item d-flex justify-content-between py-2">
+            <span class="text-muted">JazzCash Txn Ref</span>
+            <span class="font-monospace text-dark">{{ inquiry.jazzcash_txn_ref }}</span>
+          </div>
+          {% endif %}
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="d-flex flex-column flex-sm-row gap-2">
+          <a href="{% url 'properties:tracker' %}" class="btn btn-pk-green flex-grow-1 fw-bold py-2">
+            <i class="fa-solid fa-magnifying-glass-location me-1"></i>Track Live Status
+          </a>
+          {% if not success and inquiry.token_amount > 0 and not inquiry.is_paid %}
+            <a href="{% url 'properties:redirect_jazzcash' inquiry.tracking_id %}" class="btn btn-warning fw-bold py-2">
+              <i class="fa-solid fa-rotate-right me-1"></i>Retry Payment
+            </a>
+          {% else %}
+            <a href="{% url 'properties:listings' %}" class="btn btn-outline-secondary fw-semibold py-2">
+              Browse More Properties
+            </a>
+          {% endif %}
+        </div>
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const copyBtn = document.getElementById('copyTrackBtn');
+    const trackText = document.getElementById('trackingIdText');
+
+    if (copyBtn && trackText) {
+      copyBtn.addEventListener('click', function () {
+        navigator.clipboard.writeText(trackText.textContent.trim()).then(function () {
+          copyBtn.innerHTML = '<i class="fa-solid fa-check"></i> Copied';
+          copyBtn.classList.replace('btn-outline-success', 'btn-success');
+          setTimeout(function () {
+            copyBtn.innerHTML = '<i class="fa-regular fa-copy"></i> Copy';
+            copyBtn.classList.replace('btn-success', 'btn-outline-success');
+          }, 2000);
+        });
+      });
+    }
+  });
+</script>
+{% endblock %}

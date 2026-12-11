@@ -1,0 +1,118 @@
+{% extends 'properties/basic.html' %}
+
+{% block title %}Contact Support | PakHavens{% endblock %}
+
+{% block extra_css %}
+<style>
+.contact-hero{background:linear-gradient(135deg,#01411C 0%,#025927 100%);color:#fff;border-radius:16px}
+.gold-accent{color:#D4AF37}
+.info-icon{width:46px;height:46px;border-radius:10px;background:rgba(1,65,28,.08);color:#01411C;display:flex;align-items:center;justify-content:center;font-size:1.25rem;flex-shrink:0}
+.contact-card{border:none;border-radius:12px;background:#fff}
+.whatsapp-btn{background-color:#25D366;color:#fff;border:none}
+.whatsapp-btn:hover{background-color:#1ebe5d;color:#fff}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Hero Header -->
+    <div class="contact-hero p-4 p-md-5 mb-4 shadow-sm">
+        <span class="badge bg-warning text-dark fw-bold mb-2 px-3 py-2">24/7 CLIENT SUPPORT</span>
+        <h1 class="display-6 fw-bold mb-2">Get in Touch with <span class="gold-accent">PakHavens</span></h1>
+        <p class="text-light opacity-75 mb-0">Have questions about a plot, file verification, or token booking? Reach out to our advisors in Pakistan or connect via WhatsApp from anywhere in the world.</p>
+    </div>
+
+    {% if messages %}
+        {% for message in messages %}
+        <div class="alert alert-{{ message.tags|default:'success' }} alert-dismissible fade show shadow-sm" role="alert">
+            <i class="fa-solid fa-circle-check me-2"></i>{{ message }}
+            <button type="button" class="btn-close" data-bs-dismiss="alert"></button>
+        </div>
+        {% endfor %}
+    {% endif %}
+
+    <div class="row g-4">
+        <!-- Left Column: Direct Contact Details -->
+        <div class="col-lg-5">
+            <div class="card contact-card shadow-sm p-4 h-100">
+                <h4 class="fw-bold text-pk-green mb-3">Head Office &amp; Support Desk</h4>
+                <p class="text-muted small mb-4">Our team assists local buyers and overseas Pakistanis (UK, UAE, Saudi Arabia, USA &amp; Europe) with end-to-end property verification and transfers.</p>
+
+                <div class="d-flex align-items-start gap-3 mb-3">
+                    <div class="info-icon"><i class="fa-solid fa-location-dot"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Head Office</h6>
+                        <p class="text-muted small mb-0">Main Commercial Boulevard, DHA / Cantt Area, Bahawalpur, Punjab, Pakistan</p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-start gap-3 mb-3">
+                    <div class="info-icon"><i class="fa-solid fa-phone"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Phone &amp; Overseas Desk</h6>
+                        <p class="text-muted small mb-0">+92 300 0000000<br><span class="text-secondary">Mon – Sat: 9:00 AM – 8:00 PM (PKT)</span></p>
+                    </div>
+                </div>
+
+                <div class="d-flex align-items-start gap-3 mb-4">
+                    <div class="info-icon"><i class="fa-solid fa-envelope"></i></div>
+                    <div>
+                        <h6 class="fw-bold mb-1">Official Email</h6>
+                        <p class="text-muted small mb-0">support@pakhavens.pk</p>
+                    </div>
+                </div>
+
+                <div class="mt-auto pt-3 border-top">
+                    <a href="https://wa.me." target="_blank" class="btn whatsapp-btn w-100 fw-bold py-2">
+                        <i class="fa-brands fa-whatsapp fs-5 me-2 align-middle"></i>Chat on WhatsApp Now
+                    </a>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Column: Inquiry Form -->
+        <div class="col-lg-7">
+            <div class="card contact-card shadow-sm p-4 h-100">
+                <h4 class="fw-bold text-pk-green mb-1">Send Us a Message</h4>
+                <p class="text-muted small mb-4">Fill out the form below and an advisor will contact you within 2 working hours.</p>
+
+                <form method="POST" action="{% url 'properties:contact' %}">
+                    {% csrf_token %}
+                    <div class="row g-3">
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Full Name *</label>
+                            <input type="text" name="name" class="form-control" placeholder="e.g. Muhammad Usman" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Phone / WhatsApp Number *</label>
+                            <input type="text" name="phone" class="form-control" placeholder="e.g. +92 300 1234567" required>
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Email Address</label>
+                            <input type="email" name="email" class="form-control" placeholder="name@example.com">
+                        </div>
+                        <div class="col-md-6">
+                            <label class="form-label small fw-semibold">Inquiry Type</label>
+                            <select name="subject" class="form-select">
+                                <option value="Buy / Invest in Property">Buy / Invest in Property</option>
+                                <option value="Sell My Plot or House">Sell My Plot or House</option>
+                                <option value="Token & Booking Status">Token &amp; Booking Status</option>
+                                <option value="Overseas Investor Consultation">Overseas Investor Consultation</option>
+                            </select>
+                        </div>
+                        <div class="col-12">
+                            <label class="form-label small fw-semibold">Your Message *</label>
+                            <textarea name="message" rows="4" class="form-control" placeholder="Mention the city, society (e.g. DHA Bahawalpur, Bahria Town), or plot size you are interested in..." required></textarea>
+                        </div>
+                        <div class="col-12">
+                            <button type="submit" class="btn btn-pk-green fw-bold px-4 py-2">
+                                <i class="fa-solid fa-paper-plane me-2"></i>Submit Inquiry
+                            </button>
+                        </div>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

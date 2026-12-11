@@ -1,0 +1,83 @@
+{% extends 'properties/basic.html' %}
+
+{% block title %}About Us | PakHavens - Pakistan's Trusted Real Estate Portal{% endblock %}
+
+{% block extra_css %}
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+.about-hero{background:linear-gradient(135deg,#01411C 0%,#025927 100%);color:#fff;border-radius:16px}
+.gold-accent{color:#D4AF37}
+.bg-gold-soft{background-color:rgba(212,175,55,.15);color:#01411C}
+.feature-icon-box{width:56px;height:56px;border-radius:12px;background-color:rgba(1,65,28,.08);color:#01411C;display:flex;align-items:center;justify-content:center;font-size:1.5rem}
+.ceo-card{border-left:5px solid #D4AF37;background:#fff;border-radius:12px}
+.ceo-avatar{width:90px;height:90px;border-radius:50%;background-color:#01411C;color:#D4AF37;font-size:2rem;font-weight:700;display:flex;align-items:center;justify-content:center;border:3px solid #D4AF37;flex-shrink:0}
+.urdu-quote-box{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;direction:rtl;text-align:right;line-height:2.3;font-size:1.05rem;color:#1f2937;background-color:#f8f9fa;border-right:4px solid #01411C;border-radius:8px;padding:16px 20px}
+.city-badge{background-color:#fff;border:1px solid #dee2e6;border-radius:50rem;padding:8px 20px;font-weight:600;color:#01411C;transition:.2s ease}
+.city-badge:hover{background-color:#01411C;color:#fff;border-color:#01411C}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="about-hero p-4 p-md-5 mb-5 shadow-sm">
+        <div class="col-lg-8">
+            <span class="badge bg-warning text-dark fw-bold mb-2 px-3 py-2">TRUSTED ACROSS PAKISTAN</span>
+            <h1 class="display-5 fw-bold mb-3">Redefining Real Estate with <span class="gold-accent">Transparency &amp; Trust</span></h1>
+            <p class="lead text-light opacity-75 mb-4">PakHavens connects buyers, sellers, and investors with 100% verified houses, residential plots, and commercial properties across Pakistan's top housing societies.</p>
+            <div class="d-flex flex-wrap gap-2">
+                <a href="{% url 'properties:listings' %}" class="btn btn-warning fw-bold px-4 py-2">Browse Properties</a>
+                <a href="{% url 'properties:contact' %}" class="btn btn-outline-light fw-semibold px-4 py-2">Talk to Our Team</a>
+            </div>
+        </div>
+    </div>
+
+    <div class="row row-cols-2 row-cols-md-4 g-3 mb-5 text-center">
+        <div class="col"><div class="card border-0 shadow-sm h-100 py-3 rounded-3"><div class="card-body"><h2 class="fw-bold text-pk-green mb-1">100%</h2><p class="text-muted small mb-0 fw-semibold">Verified Files &amp; Titles</p></div></div></div>
+        <div class="col"><div class="card border-0 shadow-sm h-100 py-3 rounded-3"><div class="card-body"><h2 class="fw-bold text-pk-green mb-1">5+</h2><p class="text-muted small mb-0 fw-semibold">Major Pakistani Cities</p></div></div></div>
+        <div class="col"><div class="card border-0 shadow-sm h-100 py-3 rounded-3"><div class="card-body"><h2 class="fw-bold text-pk-green mb-1">24/7</h2><p class="text-muted small mb-0 fw-semibold">Live Booking Tracker</p></div></div></div>
+        <div class="col"><div class="card border-0 shadow-sm h-100 py-3 rounded-3"><div class="card-body"><h2 class="fw-bold text-pk-green mb-1">Zero</h2><p class="text-muted small mb-0 fw-semibold">Hidden Charges</p></div></div></div>
+    </div>
+
+    <div class="ceo-card p-4 p-md-5 shadow-sm mb-5">
+        <div class="d-flex flex-column flex-md-row align-items-start gap-4">
+            <div class="ceo-avatar shadow-sm">KR</div>
+            <div class="flex-grow-1 w-100">
+                <span class="badge bg-gold-soft fw-bold mb-2">MESSAGE FROM THE CEO</span>
+                <h3 class="fw-bold text-pk-green mb-1">Aisha Ch. </h3>
+                <p class="text-muted small fw-semibold mb-3">Founder &amp; Chief Executive Officer, PakHavens</p>
+                <blockquote class="blockquote mb-3">
+                    <p class="fs-6 text-secondary fst-italic mb-0">"Buying a home or investing in a plot is one of the most important decisions in a family's life, involving years of hard-earned savings. PakHavens was built on trust and transparency—giving overseas and local Pakistanis a secure platform to explore verified properties, track token bookings live, and invest with complete peace of mind. Your trust is our true success."</p>
+                </blockquote>
+                <div class="urdu-quote-box mt-3" dir="rtl" lang="ur">
+                    "گھر خریدنا یا کسی پلاٹ میں سرمایہ کاری کرنا کسی بھی خاندان کی زندگی کے سب سے اہم اور حساس فیصلوں میں سے ایک ہوتا ہے، جس میں برسوں کی محنت کی کمائی شامل ہوتی ہے۔ پاک ہیونز (PakHavens) کی بنیاد اسی بھروسے اور شفافیت پر رکھی گئی ہے۔ ہم نے ایک ایسا محفوظ پلیٹ فارم بنایا ہے جہاں بیرونِ ملک مقیم اور مقامی پاکستانی مکمل کاغذی تصدیق کے بعد پراپرٹیز دیکھ سکتے ہیں، اپنی ٹوکن بکنگ کو براہِ راست ٹریک کر سکتے ہیں، اور کسی بھی قسم کے دھوکے یا غیر یقینی صورتحال سے بے فکر ہو کر مکمل ذہنی سکون اور اعتماد کے ساتھ سرمایہ کاری کر سکتے ہیں۔ آپ کا اعتماد ہی ہماری اصل کامیابی ہے۔"
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <div class="mb-5">
+        <div class="text-center mb-4">
+            <h2 class="fw-bold text-pk-green">Why Choose PakHavens?</h2>
+            <p class="text-muted">Built to solve the real challenges of Pakistan's property market.</p>
+        </div>
+        <div class="row row-cols-1 row-cols-md-3 g-4">
+            <div class="col"><div class="card border-0 shadow-sm h-100 card-hover rounded-3 p-3"><div class="card-body"><div class="feature-icon-box mb-3"><i class="fa-solid fa-shield-halved"></i></div><h5 class="fw-bold text-dark">Strict Document Verification</h5><p class="text-muted small mb-0">Every plot, house, and commercial unit undergoes thorough ownership and society NOC checks before going live on our portal.</p></div></div></div>
+            <div class="col"><div class="card border-0 shadow-sm h-100 card-hover rounded-3 p-3"><div class="card-body"><div class="feature-icon-box mb-3"><i class="fa-solid fa-magnifying-glass-location"></i></div><h5 class="fw-bold text-dark">Real-Time Booking Tracker</h5><p class="text-muted small mb-0">Track your site visits, token payments, and application status anytime online without endless phone calls.</p></div></div></div>
+            <div class="col"><div class="card border-0 shadow-sm h-100 card-hover rounded-3 p-3"><div class="card-body"><div class="feature-icon-box mb-3"><i class="fa-solid fa-handshake"></i></div><h5 class="fw-bold text-dark">Direct &amp; Fair Deals</h5><p class="text-muted small mb-0">Clear Marla and Kanal pricing in PKR with transparent token policies and dedicated on-ground advisors.</p></div></div></div>
+        </div>
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-3 p-4 p-md-5 text-center bg-white">
+        <h3 class="fw-bold text-pk-green mb-2">Serving Prime Locations Across Pakistan</h3>
+        <p class="text-muted small mb-4">Specializing in DHA, Bahria Town, and CDA/LDA/MDA-approved housing schemes.</p>
+        <div class="d-flex flex-wrap justify-content-center gap-2 mb-4">
+            <span class="city-badge"><i class="fa-solid fa-location-dot me-1"></i> Bahawalpur</span>
+            <span class="city-badge"><i class="fa-solid fa-location-dot me-1"></i> Lahore</span>
+            <span class="city-badge"><i class="fa-solid fa-location-dot me-1"></i> Islamabad</span>
+            <span class="city-badge"><i class="fa-solid fa-location-dot me-1"></i> Karachi</span>
+            <span class="city-badge"><i class="fa-solid fa-location-dot me-1"></i> Multan</span>
+        </div>
+        <div><a href="{% url 'properties:search' %}" class="btn btn-pk-green fw-semibold px-4">Search Plots &amp; Homes</a></div>
+    </div>
+</div>
+{% endblock %}

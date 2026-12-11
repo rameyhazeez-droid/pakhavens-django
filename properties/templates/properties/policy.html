@@ -1,0 +1,139 @@
+{% extends 'properties/basic.html' %}
+{% block title %}Privacy &amp; Token Policy | PakHavens{% endblock %}
+{% block extra_css %}
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+.policy-hero{background:linear-gradient(135deg,#01411C 0%,#025927 100%);color:#fff;border-radius:16px}
+.gold-accent{color:#D4AF37}
+.policy-card{border:none;border-radius:12px;border-left:4px solid #01411C;background:#fff}
+.policy-card.gold-border{border-left-color:#D4AF37}
+.step-badge{width:30px;height:30px;border-radius:50%;background:#01411C;color:#D4AF37;font-weight:700;display:inline-flex;align-items:center;justify-content:center;font-size:.85rem;flex-shrink:0}
+.urdu-section{font-family:'Noto Nastaliq Urdu','Jameel Noori Nastaleeq',serif;direction:rtl;text-align:right;line-height:2.6;font-weight:700;color:#111827}
+.urdu-section p,.urdu-section .alert{font-size:1.05rem;font-weight:700;color:#111827}
+.urdu-card{border:none;border-radius:12px;border-right:4px solid #01411C;background:#fff}
+.urdu-card.gold-border{border-right-color:#D4AF37}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <div class="policy-hero p-4 p-md-5 mb-4 shadow-sm">
+        <span class="badge bg-warning text-dark fw-bold mb-2 px-3 py-2">LEGAL &amp; TRANSPARENCY</span>
+        <h1 class="display-6 fw-bold mb-2">Privacy, Direct Payment &amp; <span class="gold-accent">Token Policy</span></h1>
+        <p class="text-light opacity-75 mb-0">Clear guidelines on how PakHavens protects your personal data, connects buyers with verified owners, and secures your property bookings across Pakistan.</p>
+    </div>
+
+    <div class="row g-4 mb-5">
+        <div class="col-lg-7">
+            <div class="card policy-card gold-border shadow-sm p-4 h-100">
+                <h4 class="fw-bold text-pk-green mb-3"><i class="fa-solid fa-file-invoice-dollar me-2"></i>1. Facilitator Role, Direct Payment &amp; Token Policy</h4>
+
+                <div class="d-flex gap-3 mb-3">
+                    <span class="step-badge">1</span>
+                    <div>
+                        <h6 class="fw-bold mb-1">Role as a Marketplace Facilitator</h6>
+                        <p class="text-muted small mb-0">PakHavens connects prospective buyers with property owners and advisors. <strong>PakHavens does not act as a bank, escrow agent, or legal registrar for the full property price.</strong></p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-3">
+                    <span class="step-badge">2</span>
+                    <div>
+                        <h6 class="fw-bold mb-1">Verified Hold Period &amp; JazzCash Token Terms</h6>
+                        <p class="text-muted small mb-0">An optional small <strong>JazzCash token deposit</strong> locks the property in your name for <strong>7 to 14 working days</strong> while document verification and Bayana agreement drafting take place. Upon verification, this token is <strong>adjusted toward your platform booking/service fee or forwarded to the owner</strong> as agreed.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-3">
+                    <span class="step-badge">3</span>
+                    <div>
+                        <h6 class="fw-bold mb-1">Independent Document Verification &amp; Direct Payment</h6>
+                        <p class="text-muted small mb-0">Before transferring any large sum to a seller's account, buyers must visit the site and <strong>independently verify the original file, CNIC of the owner, and No Demand Certificate (NDC)</strong> directly with the housing authority (such as <strong>DHA Bahawalpur</strong>) or land revenue office. Once satisfied, the buyer pays the full property amount <strong>directly into the verified owner's bank account</strong>, and legal transfer &amp; possession follow Pakistani law.</p>
+                    </div>
+                </div>
+
+                <div class="d-flex gap-3 mb-3">
+                    <span class="step-badge">4</span>
+                    <div>
+                        <h6 class="fw-bold mb-1">100% Refundable on Discrepancy &amp; Live Tracking</h6>
+                        <p class="text-muted small mb-0">If any ownership title, society NOC/NDC, or transfer clearance fails verification during the hold period, <strong>100% of your token amount is refunded</strong> within 5 working days. Every booking generates a Tracking ID to monitor your file 24/7 via our <a href="{% url 'properties:tracker' %}" class="text-pk-green fw-semibold">Booking Tracker</a>.</p>
+                    </div>
+                </div>
+
+                <div class="alert alert-warning small mb-0 mt-auto"><strong>Important:</strong> Never transfer funds to unverified personal accounts. Use only official PakHavens channels for optional booking tokens, and pay the full property price directly to the verified owner's bank account after NDC &amp; original file verification.</div>
+            </div>
+        </div>
+
+        <div class="col-lg-5">
+            <div class="card policy-card shadow-sm p-4 h-100">
+                <h4 class="fw-bold text-pk-green mb-3"><i class="fa-solid fa-user-shield me-2"></i>2. Data Privacy Policy</h4>
+                <h6 class="fw-bold text-dark">Information We Collect</h6><p class="text-muted small">We only collect essential contact and verification details (name, phone/WhatsApp, email, and CNIC/NICOP for transfer paperwork) when you book a visit or submit a token request.</p>
+                <h6 class="fw-bold text-dark">Zero Spam &amp; No Data Selling</h6><p class="text-muted small">PakHavens <strong>never sells, rents, or shares</strong> your phone number or investment details with third-party brokers or marketing agencies.</p>
+                <h6 class="fw-bold text-dark">Overseas Client Security</h6><p class="text-muted small">Documents shared by overseas Pakistanis (NICOP, authority letters, receipts) are encrypted and accessed strictly by our legal transfer team.</p>
+                <div class="border-top pt-3 mt-auto"><a href="{% url 'properties:contact' %}" class="btn btn-pk-green btn-sm fw-semibold w-100">Contact Legal &amp; Support Team</a></div>
+            </div>
+        </div>
+    </div>
+
+    <div class="urdu-section pt-4 border-top" dir="rtl" lang="ur">
+        <div class="text-center mb-4">
+            <span class="badge bg-warning text-dark fw-bold px-3 py-2 mb-2" style="font-family:sans-serif;">اردو پالیسی اور شرائط</span>
+            <h2 class="fw-bold text-pk-green">پرائیویسی، براہِ راست ادائیگی اور ٹوکن بکنگ پالیسی</h2>
+            <p class="mb-0">پاک ہیونز (PakHavens) پر آپ کی ذاتی معلومات کے تحفظ اور محفوظ پراپرٹی بکنگ کے واضح اصول</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="card urdu-card gold-border shadow-sm p-4 h-100">
+                    <h4 class="fw-bold text-pk-green mb-3">1. رابطہ کار کردار، براہِ راست ادائیگی اور ٹوکن پالیسی</h4>
+
+                    <p class="mb-3"><span class="text-pk-green">1. رابطہ کار (Facilitator) کا کردار:</span> <strong>پاک ہیونز خریدار اور مالکِ پلاٹ/پراپرٹی کے درمیان رابطے کا پلیٹ فارم ہے، اور پراپرٹی کی مکمل قیمت کے لیے کسی بینک، ایسکرو ایجنٹ یا قانونی رجسٹرار کے طور پر کام نہیں کرتا۔</strong></p>
+
+                    <p class="mb-3"><span class="text-pk-green">2. مصدقہ ہولڈنگ پیریڈ اور جیز کیش ٹوکن شرائط:</span> اختیاری معمولی <strong>جیز کیش (JazzCash) ٹوکن ڈپازٹ</strong> موصول ہوتے ہی متعلقہ پلاٹ یا گھر <strong>7 سے 14 کاروباری دنوں</strong> کے لیے آپ کے نام پر لاک کر دیا جاتا ہے، جس دوران کاغذات کی جانچ پڑتال اور بیعانہ معاہدہ تیار کیا جاتا ہے۔ تصدیق مکمل ہونے پر یہ ٹوکن <strong>طے شدہ شرائط کے مطابق بکنگ/سروس فیس میں ایڈجسٹ یا مالک کو منتقل</strong> کر دیا جاتا ہے۔</p>
+
+                    <p class="mb-3"><span class="text-pk-green">3. ادائیگی سے قبل کاغذات کی تصدیق اور مالک کو براہِ راست ادائیگی:</span> کسی بھی بڑی رقم کی منتقلی سے پہلے خریدار پر لازم ہے کہ وہ خود متعلقہ ہاؤسنگ اتھارٹی (مثلاً <strong>DHA بہاولپور</strong>) یا محکمہ مال کے دفتر سے <strong>اصل فائل، مالک کے شناختی کارڈ اور این ڈی سی (NDC) کی براہِ راست تصدیق</strong> کرے۔ تسلی کے بعد خریدار پراپرٹی کی مکمل رقم <strong>براہِ راست تصدیق شدہ مالک کے بینک اکاؤنٹ</strong> میں ادا کرے گا، اور ملکیت کی منتقلی (ٹرانسفر/رجسٹری) و قبضہ مروجہ پاکستانی قانون کے مطابق مکمل ہوگا۔</p>
+
+                    <p class="mb-3"><span class="text-pk-green">4. کاغذات میں نقص پر 100% واپسی اور لائیو ٹریکنگ:</span> اگر تصدیق کے دوران ملکیتی کاغذات، سوسائٹی NOC/NDC یا ٹرانسفر کلیئرنس میں کوئی بھی مسئلہ سامنے آئے، تو آپ کی مکمل ٹوکن رقم 5 کاروباری دنوں کے اندر 100% واپس کر دی جائے گی۔ ہر بکنگ پر ایک منفرد ٹریکنگ آئی ڈی جاری کی جاتی ہے جس سے آپ <a href="{% url 'properties:tracker' %}" class="text-pk-green text-decoration-underline">بکنگ ٹریکر</a> پر اپنی فائل کا اسٹیٹس دیکھ سکتے ہیں۔</p>
+
+                    <div class="alert alert-warning mb-0 mt-auto"><span class="text-danger">ضروری ہدایت:</span> رقم کبھی بھی کسی غیر مصدقہ ذاتی بینک اکاؤنٹ میں منتقل نہ کریں۔ آن لائن ٹوکن صرف پاک ہیونز کے آفیشل چینلز سے ادا کریں، اور کاغذات و NDC کی تصدیق کے بعد پراپرٹی کی اصل قیمت ہمیشہ براہِ راست مالک کے بینک اکاؤنٹ میں منتقل کریں۔</div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card urdu-card shadow-sm p-4 h-100">
+                    <h4 class="fw-bold text-pk-green mb-3">2. ڈیٹا پرائیویسی پالیسی</h4>
+                    <p class="mb-3"><span class="text-pk-green">ضروری معلومات:</span> ہم صرف رابطہ اور ٹرانسفر دستاویزات کے لیے ضروری معلومات (نام، فون/واٹس ایپ، ای میل اور شناختی کارڈ یا نائیکوپ) حاصل کرتے ہیں۔</p>
+                    <p class="mb-3"><span class="text-pk-green">ڈیٹا کا مکمل تحفظ:</span> پاک ہیونز آپ کا فون نمبر یا سرمایہ کاری کی تفصیلات کبھی بھی کسی تیسرے فریق یا بروکر کو فروخت یا شیئر نہیں کرتا۔</p>
+    <div class="urdu-section pt-4 border-top" dir="rtl" lang="ur">
+        <div class="text-center mb-4">
+            <span class="badge bg-warning text-dark fw-bold px-3 py-2 mb-2" style="font-family:sans-serif;">اردو پالیسی اور شرائط</span>
+            <h2 class="fw-bold text-pk-green">پرائیویسی، براہِ راست ادائیگی اور ٹوکن بکنگ پالیسی</h2>
+            <p class="mb-0">پاک ہیونز (PakHavens) پر آپ کی ذاتی معلومات کے تحفظ اور محفوظ پراپرٹی بکنگ کے واضح اصول</p>
+        </div>
+        <div class="row g-4">
+            <div class="col-lg-7">
+                <div class="card urdu-card gold-border shadow-sm p-4 h-100">
+                    <h4 class="fw-bold text-pk-green mb-3">1. رابطہ کار کردار، براہِ راست ادائیگی اور ٹوکن پالیسی</h4>
+
+                    <p class="mb-3"><span class="text-pk-green">1. رابطہ کار (Facilitator) کا کردار:</span> <strong>پاک ہیونز خریدار اور مالکِ پلاٹ/پراپرٹی کے درمیان رابطے کا پلیٹ فارم ہے، اور پراپرٹی کی مکمل قیمت کے لیے کسی بینک، ایسکرو ایجنٹ یا قانونی رجسٹرار کے طور پر کام نہیں کرتا۔</strong></p>
+
+                    <p class="mb-3"><span class="text-pk-green">2. مصدقہ ہولڈنگ پیریڈ اور جیز کیش ٹوکن شرائط:</span> اختیاری معمولی <strong>جیز کیش (JazzCash) ٹوکن ڈپازٹ</strong> موصول ہوتے ہی متعلقہ پلاٹ یا گھر <strong>7 سے 14 کاروباری دنوں</strong> کے لیے آپ کے نام پر لاک کر دیا جاتا ہے، جس دوران کاغذات کی جانچ پڑتال اور بیعانہ معاہدہ تیار کیا جاتا ہے۔ تصدیق مکمل ہونے پر یہ ٹوکن <strong>طے شدہ شرائط کے مطابق بکنگ/سروس فیس میں ایڈجسٹ یا مالک کو منتقل</strong> کر دیا جاتا ہے۔</p>
+
+                    <p class="mb-3"><span class="text-pk-green">3. ادائیگی سے قبل کاغذات کی تصدیق اور مالک کو براہِ راست ادائیگی:</span> کسی بھی بڑی رقم کی منتقلی سے پہلے خریدار پر لازم ہے کہ وہ خود متعلقہ ہاؤسنگ اتھارٹی (مثلاً <strong>DHA بہاولپور</strong>) یا محکمہ مال کے دفتر سے <strong>اصل فائل، مالک کے شناختی کارڈ اور این ڈی سی (NDC) کی براہِ راست تصدیق</strong> کرے۔ تسلی کے بعد خریدار پراپرٹی کی مکمل رقم <strong>براہِ راست تصدیق شدہ مالک کے بینک اکاؤنٹ</strong> میں ادا کرے گا، اور ملکیت کی منتقلی (ٹرانسفر/رجسٹری) و قبضہ مروجہ پاکستانی قانون کے مطابق مکمل ہوگا۔</p>
+
+                    <p class="mb-3"><span class="text-pk-green">4. کاغذات میں نقص پر 100% واپسی اور لائیو ٹریکنگ:</span> اگر تصدیق کے دوران ملکیتی کاغذات، سوسائٹی NOC/NDC یا ٹرانسفر کلیئرنس میں کوئی بھی مسئلہ سامنے آئے، تو آپ کی مکمل ٹوکن رقم 5 کاروباری دنوں کے اندر 100% واپس کر دی جائے گی۔ ہر بکنگ پر ایک منفرد ٹریکنگ آئی ڈی جاری کی جاتی ہے جس سے آپ <a href="{% url 'properties:tracker' %}" class="text-pk-green text-decoration-underline">بکنگ ٹریکر</a> پر اپنی فائل کا اسٹیٹس دیکھ سکتے ہیں۔</p>
+
+                    <div class="alert alert-warning mb-0 mt-auto"><span class="text-danger">ضروری ہدایت:</span> رقم کبھی بھی کسی غیر مصدقہ ذاتی بینک اکاؤنٹ میں منتقل نہ کریں۔ آن لائن ٹوکن صرف پاک ہیونز کے آفیشل چینلز سے ادا کریں، اور کاغذات و NDC کی تصدیق کے بعد پراپرٹی کی اصل قیمت ہمیشہ براہِ راست مالک کے بینک اکاؤنٹ میں منتقل کریں۔</div>
+                </div>
+            </div>
+            <div class="col-lg-5">
+                <div class="card urdu-card shadow-sm p-4 h-100">
+                    <h4 class="fw-bold text-pk-green mb-3">2. ڈیٹا پرائیویسی پالیسی</h4>
+                    <p class="mb-3"><span class="text-pk-green">ضروری معلومات:</span> ہم صرف رابطہ اور ٹرانسفر دستاویزات کے لیے ضروری معلومات (نام، فون/واٹس ایپ، ای میل اور شناختی کارڈ یا نائیکوپ) حاصل کرتے ہیں۔</p>
+                    <p class="mb-3"><span class="text-pk-green">ڈیٹا کا مکمل تحفظ:</span> پاک ہیونز آپ کا فون نمبر یا سرمایہ کاری کی تفصیلات کبھی بھی کسی تیسرے فریق یا بروکر کو فروخت یا شیئر نہیں کرتا۔</p>
+                    <p class="mb-3"><span class="text-pk-green">اوورسیز کلائنٹس کی سیکیورٹی:</span> بیرونِ ملک مقیم پاکستانیوں کے دستاویزات (نائیکوپ، اتھارٹی لیٹر اور رسیدیں) مکمل طور پر محفوظ اور صرف ہماری قانونی ٹیم تک محدود رہتے ہیں۔</p>
+                    <div class="border-top pt-3 mt-auto"><a href="{% url 'properties:contact' %}" class="btn btn-pk-green btn-sm fw-bold w-100" style="font-family:sans-serif;">لیگل اور سپورٹ ٹیم سے رابطہ کریں</a></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}

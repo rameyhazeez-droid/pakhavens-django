@@ -1,0 +1,82 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}PakHavens | Pakistan's Trusted Real Estate Portal{% endblock %}</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --pk-green: #01411C; --pk-gold: #D4AF37; }
+        .bg-pk-green { background-color: var(--pk-green) !important; }
+        .text-pk-green { color: var(--pk-green) !important; }
+        .btn-pk-green { background-color: var(--pk-green); color: #fff; border: none; }
+        .btn-pk-green:hover { background-color: #025927; color: #fff; }
+        .card-hover:hover { transform: translateY(-4px); transition: 0.2s ease; box-shadow: 0 8px 20px rgba(0,0,0,0.1); }
+    </style>
+    {% block extra_css %}{% endblock %}
+</head>
+<body class="d-flex flex-column min-vh-100 bg-light">
+
+<nav class="navbar navbar-expand-lg navbar-dark bg-pk-green sticky-top shadow-sm">
+    <div class="container">
+        <a class="navbar-brand fw-bold fs-4" href="{% url 'home' %}">
+            Pak<span style="color: var(--pk-gold);">Havens</span>
+        </a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="{% url 'home' %}">Home</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'properties:listings' %}?purpose=sale">Buy</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'properties:listings' %}?purpose=rent">Rent</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'properties:search' %}">Search Plots &amp; Homes</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'blog:blog_home' %}">Area Guides &amp; Blog</a></li>
+                <li class="nav-item"><a class="nav-link" href="{% url 'properties:tracker' %}">Track Booking</a></li>
+            </ul>
+            <div class="d-flex gap-2">
+                <a href="{% url 'properties:contact' %}" class="btn btn-outline-light btn-sm">Contact Us</a>
+                <a href="/admin/" class="btn btn-warning btn-sm fw-semibold">Admin</a>
+            </div>
+        </div>
+    </div>
+</nav>
+
+<main class="flex-grow-1">
+    {% block content %}{% endblock %}
+</main>
+
+<footer class="bg-dark text-light py-4 mt-5">
+    <div class="container">
+        <div class="row">
+            <div class="col-md-5 mb-3">
+                <h5 class="fw-bold">PakHavens</h5>
+                <p class="small text-secondary">Verified houses, residential plots, and commercial investments across Lahore, Islamabad, Karachi, Bahawalpur, and Multan.</p>
+            </div>
+            <div class="col-md-3 mb-3">
+                <h6>Quick Links</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="{% url 'properties:listings' %}" class="text-secondary text-decoration-none">All Properties</a></li>
+                    <li><a href="{% url 'properties:tracker' %}" class="text-secondary text-decoration-none">Application Tracker</a></li>
+                    <li><a href="{% url 'blog:blog_home' %}" class="text-secondary text-decoration-none">DHA &amp; Bahria Guides</a></li>
+                </ul>
+            </div>
+            <div class="col-md-4 mb-3">
+                <h6>Company</h6>
+                <ul class="list-unstyled small">
+                    <li><a href="{% url 'properties:about' %}" class="text-secondary text-decoration-none">About PakHavens</a></li>
+                    <li><a href="{% url 'properties:contact' %}" class="text-secondary text-decoration-none">Contact Support</a></li>
+                    <li><a href="{% url 'properties:policy' %}" class="text-secondary text-decoration-none">Privacy &amp; Token Policy</a></li>
+                </ul>
+            </div>
+        </div>
+        <hr class="border-secondary">
+        <p class="text-center small text-secondary mb-0">&copy; 2026 PakHavens Real Estate. All rights reserved.</p>
+    </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+{% block extra_js %}{% endblock %}
+</body>
+</html>

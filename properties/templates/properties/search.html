@@ -1,0 +1,166 @@
+{% extends 'properties/basic.html' %}
+
+{% block title %}Search Plots &amp; Homes | PakHavens{% endblock %}
+
+{% block extra_css %}
+<style>
+.search-hero{background:linear-gradient(135deg,#01411C 0%,#025927 100%);color:#fff;border-radius:16px}
+.gold-accent{color:#D4AF37}
+.filter-box{background:#fff;border-radius:14px;border-top:4px solid #D4AF37}
+.property-card{border:1px solid #e0e0e0;border-radius:12px;overflow:hidden;background:#fff;transition:.2s ease;height:100%;display:flex;flex-direction:column}
+.property-card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.property-img-box{position:relative;width:100%;height:220px;background-color:#f1f3f5;overflow:hidden}
+.property-img-box img{width:100%;height:100%;object-fit:cover;transition:.3s ease}
+.property-card:hover .property-img-box img{transform:scale(1.04)}
+.badge-purpose{position:absolute;top:12px;left:12px;background-color:#01411C;color:#fff;font-size:.75rem;font-weight:700;padding:5px 10px;border-radius:6px;text-transform:uppercase}
+.badge-area{position:absolute;bottom:12px;right:12px;background-color:rgba(0,0,0,.75);color:#fff;font-size:.78rem;font-weight:600;padding:4px 10px;border-radius:6px}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Hero Header -->
+    <div class="search-hero p-4 p-md-5 mb-4 shadow-sm">
+        <span class="badge bg-warning text-dark fw-bold mb-2 px-3 py-2">ADVANCED PROPERTY FINDER</span>
+        <h1 class="display-6 fw-bold mb-2">Search Verified <span class="gold-accent">Plots, Houses &amp; Commercial</span></h1>
+        <p class="text-light opacity-75 mb-0">Filter by city, society, Marla/Kanal size, and PKR budget across DHA, Bahria Town, and prime Pakistani locations.</p>
+    </div>
+
+    <!-- Filter Form Card -->
+    <div class="filter-box p-4 shadow-sm mb-5">
+        <form method="GET" action="{% url 'properties:search' %}">
+            <div class="row g-3">
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-dark">Keyword / Plot No. / Sector</label>
+                    <input type="text" name="q" class="form-control" placeholder="e.g. D-342, Corner, Park Facing..." value="{{ request.GET.q|default:'' }}">
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-dark">City</label>
+                    <select name="city" class="form-select">
+                        <option value="">All Cities</option>
+                        {% for c in cities %}
+                        <option value="{{ c.id }}" {% if request.GET.city == c.id|stringformat:"s" %}selected{% endif %}>{{ c.name }}</option>
+                        {% empty %}
+                        <option value="Bahawalpur" {% if request.GET.city == 'Bahawalpur' %}selected{% endif %}>Bahawalpur</option>
+                        <option value="Lahore" {% if request.GET.city == 'Lahore' %}selected{% endif %}>Lahore</option>
+                        <option value="Islamabad" {% if request.GET.city == 'Islamabad' %}selected{% endif %}>Islamabad</option>
+                        <option value="Karachi" {% if request.GET.city == 'Karachi' %}selected{% endif %}>Karachi</option>
+                        <option value="Multan" {% if request.GET.city == 'Multan' %}selected{% endif %}>Multan</option>
+                        {% endfor %}
+                    </select>
+                </div>
+
+                <div class="col-md-4">
+                    <label class="form-label small fw-bold text-dark">Purpose</label>
+                    <select name="purpose" class="form-select">
+                        <option value="">Buy or Rent (All)</option>
+                        <option value="sale" {% if request.GET.purpose == 'sale' %}selected{% endif %}>For Sale (Buy)</option>
+                        <option value="rent" {% if request.GET.purpose == 'rent' %}selected{% endif %}>For Rent</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-dark">Property Type</label>
+                    <select name="property_type" class="form-select">
+                        <option value="">All Types</option>
+                        <option value="plot" {% if request.GET.property_type == 'plot' %}selected{% endif %}>Residential Plot</option>
+                        <option value="house" {% if request.GET.property_type == 'house' %}selected{% endif %}>House / Villa</option>
+                        <option value="commercial" {% if request.GET.property_type == 'commercial' %}selected{% endif %}>Commercial / Shop</option>
+                        <option value="file" {% if request.GET.property_type == 'file' %}selected{% endif %}>Society File</option>
+                    </select>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-dark">Area Size &amp; Unit</label>
+                    <div class="input-group">
+                        <input type="number" step="any" name="area_size" class="form-control" placeholder="e.g. 5, 10, 1" value="{{ request.GET.area_size|default:'' }}">
+                        <select name="area_unit" class="form-select" style="max-width:105px;">
+                            <option value="">Any Unit</option>
+                            <option value="marla" {% if request.GET.area_unit == 'marla' %}selected{% endif %}>Marla</option>
+                            <option value="kanal" {% if request.GET.area_unit == 'kanal' %}selected{% endif %}>Kanal</option>
+                        </select>
+                    </div>
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-dark">Min Price (PKR)</label>
+                    <input type="number" name="min_price" class="form-control" placeholder="e.g. 2500000" value="{{ request.GET.min_price|default:'' }}">
+                </div>
+
+                <div class="col-md-3">
+                    <label class="form-label small fw-bold text-dark">Max Price (PKR)</label>
+                    <input type="number" name="max_price" class="form-control" placeholder="e.g. 15000000" value="{{ request.GET.max_price|default:'' }}">
+                </div>
+
+                <div class="col-12 d-flex flex-wrap justify-content-end gap-2 pt-2 border-top">
+                    <a href="{% url 'properties:search' %}" class="btn btn-outline-secondary btn-sm px-3">Reset Filters</a>
+                    <button type="submit" class="btn btn-pk-green fw-bold px-4">
+                        <i class="fa-solid fa-magnifying-glass me-2"></i>Search Properties
+                    </button>
+                </div>
+            </div>
+        </form>
+    </div>
+
+    <!-- Results Header -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h4 class="fw-bold text-pk-green mb-0">
+            Search Results <span class="badge bg-secondary ms-1">{{ properties|length }}</span>
+        </h4>
+        <a href="{% url 'properties:listings' %}" class="small text-pk-green fw-semibold text-decoration-none">View All Listings &rarr;</a>
+    </div>
+
+        <!-- Results Grid -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for prop in properties %}
+        <div class="col">
+            <div class="property-card">
+                <div class="property-img-box">
+                    <a href="{% url 'properties:property_detail' prop.slug %}">
+                        {% if prop.main_image %}
+                            <img src="{{ prop.main_image.url }}" alt="{{ prop.title }}" loading="lazy">
+                        {% else %}
+                            <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">No Photo Available</div>
+                        {% endif %}
+                    </a>
+                    <span class="badge-purpose">{{ prop.get_purpose_display }}</span>
+                    <span class="badge-area">{{ prop.area_size }} {{ prop.get_area_unit_display }}</span>
+                </div>
+
+                <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                    <div>
+                        <h5 class="fw-bold text-pk-green mb-1">PKR {{ prop.price }}</h5>
+                        <h6 class="fw-semibold text-dark text-truncate mb-1">
+                            <a href="{% url 'properties:property_detail' prop.slug %}" class="text-dark text-decoration-none">{{ prop.title }}</a>
+                        </h6>
+                        <p class="text-muted small mb-2">{% if prop.society %}{{ prop.society.name }}, {% endif %}{{ prop.city.name }}</p>
+                        {% if prop.bedrooms or prop.bathrooms %}
+                        <div class="d-flex gap-3 text-secondary small mb-3">
+                            {% if prop.bedrooms %}<span><strong>{{ prop.bedrooms }}</strong> Beds</span>{% endif %}
+                            {% if prop.bathrooms %}<span><strong>{{ prop.bathrooms }}</strong> Baths</span>{% endif %}
+                            <span>{{ prop.get_property_type_display }}</span>
+                        </div>
+                        {% endif %}
+                    </div>
+
+                    <div class="d-flex gap-2 mt-2">
+                        <a href="{% url 'properties:property_detail' prop.slug %}" class="btn btn-pk-green btn-sm flex-grow-1 fw-semibold">View Details</a>
+                        <a href="{% url 'properties:inquiry_checkout' prop.slug %}" class="btn btn-outline-success btn-sm fw-semibold">Book Visit</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <div class="col-12">
+            <div class="alert alert-light border text-center py-5 rounded-3 shadow-sm">
+                <i class="fa-solid fa-house-circle-xmark fs-1 text-muted mb-3 d-block"></i>
+                <h5 class="fw-bold text-dark">No matching properties found</h5>
+                <p class="small text-muted mb-3">Try broadening your price range, changing the Marla/Kanal size, or clearing some filters.</p>
+                <a href="{% url 'properties:search' %}" class="btn btn-pk-green btn-sm px-4">Clear All Filters</a>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

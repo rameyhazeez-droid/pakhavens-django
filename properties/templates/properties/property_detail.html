@@ -1,0 +1,200 @@
+{% extends 'properties/basic.html' %}
+
+{% block title %}{{ property.title }} | PakHavens{% endblock %}
+
+{% block extra_css %}
+<style>
+    .detail-gallery-main {
+        width: 100%;
+        height: 430px;
+        background-color: #111;
+        border-radius: 10px;
+        overflow: hidden;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+    }
+    .detail-gallery-main img {
+        width: 100%;
+        height: 100%;
+        object-fit: contain;
+    }
+    .thumb-strip {
+        display: flex;
+        gap: 10px;
+        overflow-x: auto;
+        padding-top: 10px;
+    }
+    .thumb-strip img {
+        width: 80px;
+        height: 60px;
+        object-fit: cover;
+        border-radius: 6px;
+        cursor: pointer;
+        border: 2px solid transparent;
+        opacity: 0.75;
+        transition: 0.2s;
+    }
+    .thumb-strip img:hover, .thumb-strip img.active-thumb {
+        border-color: #01411C;
+        opacity: 1;
+    }
+    .olx-card {
+        background: #ffffff;
+        border: 1px solid #dee2e6;
+        border-radius: 10px;
+        padding: 20px;
+        margin-bottom: 20px;
+        box-shadow: 0 2px 6px rgba(0,0,0,0.04);
+    }
+    .sticky-sidebar {
+        position: sticky;
+        top: 85px;
+    }
+    .spec-grid {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 12px;
+    }
+    .spec-item {
+        background: #f8f9fa;
+        padding: 10px 14px;
+        border-radius: 8px;
+        border-left: 3px solid #01411C;
+    }
+    @media (max-width: 768px) {
+        .detail-gallery-main { height: 280px; }
+    }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Breadcrumb -->
+    <nav aria-label="breadcrumb" class="mb-3">
+        <ol class="breadcrumb small">
+            <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-pk-green text-decoration-none">Listings</a></li>
+            <li class="breadcrumb-item"><a href="{% url 'properties:search' %}?city={{ property.city.slug }}" class="text-pk-green text-decoration-none">{{ property.city.name }}</a></li>
+            <li class="breadcrumb-item active" aria-current="page">{{ property.title|truncatechars:40 }}</li>
+        </ol>
+    </nav>
+
+    <div class="row g-4">
+        <!-- LEFT SIDE: Images & Description (65%) -->
+        <div class="col-lg-8">
+            <!-- Image Gallery Card -->
+            <div class="olx-card p-3">
+                <div class="detail-gallery-main">
+                    {% if property.main_image %}
+                        <img id="mainPreviewImg" src="{{ property.main_image.url }}" alt="{{ property.title }}">
+                    {% else %}
+                        <span class="text-light">No Property Photos Uploaded</span>
+                    {% endif %}
+                </div>
+
+                {% if property.main_image or property.gallery_images.all %}
+                <div class="thumb-strip">
+                    {% if property.main_image %}
+                        <img src="{{ property.main_image.url }}" class="active-thumb" onclick="switchImage(this)" alt="Main">
+                    {% endif %}
+                    {% for img in property.gallery_images.all %}
+                        <img src="{{ img.image.url }}" onclick="switchImage(this)" alt="{{ img.caption|default:property.title }}">
+                    {% endfor %}
+                </div>
+                {% endif %}
+            </div>
+
+            <!-- Key Specifications Grid -->
+            <div class="olx-card">
+                <h5 class="fw-bold text-pk-green mb-3 border-bottom pb-2">Property Overview</h5>
+                <div class="spec-grid">
+                    <div class="spec-item">
+                        <small class="text-muted d-block">Area Size</small>
+                        <strong>{{ property.area_size }} {{ property.get_area_unit_display }}</strong>
+                    </div>
+                    <div class="spec-item">
+                        <small class="text-muted d-block">Property Type</small>
+                        <strong>{{ property.get_property_type_display }}</strong>
+                    </div>
+                    <div class="spec-item">
+                        <small class="text-muted d-block">Purpose</small>
+                        <strong>{{ property.get_purpose_display }}</strong>
+                    </div>
+                    <div class="spec-item">
+                        <small class="text-muted d-block">Location</small>
+                        <strong>{% if property.society %}{{ property.society.name }}, {% endif %}{{ property.city.name }}</strong>
+                    </div>
+                    {% if property.bedrooms %}
+                    <div class="spec-item">
+                        <small class="text-muted d-block">Bedrooms</small>
+                        <strong>{{ property.bedrooms }}</strong>
+                    </div>
+                    {% endif %}
+                    {% if property.bathrooms %}
+                    <div class="spec-item">
+                        <small class="text-muted d-block">Bathrooms</small>
+                        <strong>{{ property.bathrooms }}</strong>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+
+            <!-- Detailed Description -->
+            <div class="olx-card">
+                <h5 class="fw-bold text-pk-green mb-3 border-bottom pb-2">Description</h5>
+                <p class="mb-0" style="white-space: pre-line; line-height: 1.7;">{{ property.desc }}</p>
+            </div>
+        </div>
+
+        <!-- RIGHT SIDE: Sticky Price, Location & Action Card (35%) -->
+        <div class="col-lg-4">
+            <div class="sticky-sidebar">
+                <div class="olx-card">
+                    <div class="d-flex justify-content-between align-items-center mb-2">
+                        <span class="badge bg-success">{{ property.get_purpose_display }}</span>
+                        <small class="text-muted">Posted {{ property.created_at|timesince }} ago</small>
+                    </div>
+
+                    <h2 class="fw-bold text-pk-green mb-2">PKR {{ property.price }}</h2>
+                    <h5 class="fw-semibold text-dark mb-3">{{ property.title }}</h5>
+
+                    <p class="text-muted small mb-4">
+                        <strong>Location:</strong>
+                        {% if property.location_detail %}{{ property.location_detail }}, {% endif %}
+                        {% if property.society %}{{ property.society.name }}, {% endif %}
+                        {{ property.city.name }}
+                    </p>
+
+                    <div class="d-grid gap-2">
+                        <a href="{% url 'properties:inquiry_checkout' property.slug %}" class="btn btn-pk-green btn-lg fw-bold">
+                            Book Site Visit / Pay Token
+                        </a>
+                        <a href="{% url 'properties:tracker' %}" class="btn btn-outline-secondary btn-sm">
+                            Already Booked? Track Status
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Safety & Verification Card -->
+                <div class="olx-card bg-light">
+                    <h6 class="fw-bold text-dark mb-2">PakHavens Verified Listing</h6>
+                    <ul class="small text-muted ps-3 mb-0">
+                        <li>Inspect property documents &amp; society NOC before final payment.</li>
+                        <li>Use our official Token Checkout for tracked receipts.</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+function switchImage(thumbEl) {
+    document.getElementById('mainPreviewImg').src = thumbEl.src;
+    document.querySelectorAll('.thumb-strip img').forEach(img => img.classList.remove('active-thumb'));
+    thumbEl.classList.add('active-thumb');
+}
+</script>
+{% endblock %}

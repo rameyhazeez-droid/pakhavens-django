@@ -1,0 +1,63 @@
+{% extends 'properties/basic.html' %}
+{% block title %}Redirecting to JazzCash Payment | PakHavens{% endblock %}
+
+{% block content %}
+<div class="container my-5 px-3">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-6 col-lg-5">
+      <div class="card border-0 shadow-sm rounded-4 p-4 text-center">
+
+        <div class="mb-3">
+          <div class="spinner-border text-pk-green" style="width: 3rem; height: 3rem;" role="status">
+            <span class="visually-hidden">Redirecting...</span>
+          </div>
+        </div>
+
+        <span class="badge bg-warning text-dark fw-bold mx-auto mb-2 px-3 py-1">SECURE JAZZCASH GATEWAY</span>
+        <h1 class="h4 fw-bold text-pk-green mb-2">Connecting to JazzCash...</h1>
+        <p class="small text-muted mb-3">
+          Please do not close or refresh this window while we transfer you to complete your refundable token payment.
+        </p>
+
+        <div class="p-3 rounded-3 bg-light border text-start small mb-4">
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Tracking ID:</span>
+            <span class="fw-bold text-dark">{{ inquiry.tracking_id }}</span>
+          </div>
+          <div class="d-flex justify-content-between mb-1">
+            <span class="text-muted">Property:</span>
+            <span class="fw-semibold text-dark text-truncate" style="max-width: 190px;">{{ inquiry.property.title }}</span>
+          </div>
+          <div class="d-flex justify-content-between pt-2 border-top">
+            <span class="fw-semibold text-dark">Token Amount:</span>
+            <span class="fw-bold text-pk-green">PKR {{ inquiry.token_amount }}</span>
+          </div>
+        </div>
+
+<form method="GET" action="{% url 'properties:payment_status' %}">
+  <input type="hidden" name="tracking_id" value="{{ inquiry.tracking_id }}">
+  <input type="hidden" name="demo_success" value="1">
+  <button type="submit" class="btn btn-pk-green w-100 fw-bold py-2 mb-2">
+    <i class="fa-solid fa-lock me-2"></i>Complete Sandbox Payment (PKR {{ amount_pkr }})
+  </button>
+</form>
+<a href="{% url 'properties:payment_status' %}?tracking_id={{ inquiry.tracking_id }}&demo_success=0" class="btn btn-outline-danger btn-sm w-100">
+  Simulate Failed Payment
+</a>
+
+
+      </div>
+    </div>
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    setTimeout(function () {
+      document.getElementById('jazzcashRedirectForm').submit();
+    }, 1200);
+  });
+</script>
+{% endblock %}

@@ -1,0 +1,291 @@
+{% extends 'properties/basic.html' %}
+{% block title %}Book Visit &amp; Token Reservation | {{ property.title }} | PakHavens{% endblock %}
+
+{% block extra_css %}
+<style>
+  .checkout-card {
+    border: 1px solid #e2e8f0;
+    border-radius: 14px;
+    background: #fff;
+  }
+  .summary-card {
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--pk-green);
+    border-radius: 14px;
+    background: #fff;
+  }
+  .gold-badge {
+    background-color: rgba(212, 175, 55, 0.16);
+    color: #8a6d0b;
+    border: 1px solid rgba(212, 175, 55, 0.45);
+  }
+  .payment-option-box {
+    border: 1.5px solid #dee2e6;
+    border-radius: 10px;
+    padding: 0.85rem 1rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+  }
+  .payment-option-box.active {
+    border-color: var(--pk-green);
+    background-color: rgba(1, 65, 28, 0.04);
+  }
+  .preset-btn.active {
+    background-color: var(--pk-green);
+    color: #fff;
+    border-color: var(--pk-green);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-3 my-md-5 px-3">
+
+  <!-- Breadcrumb Navigation -->
+  <nav aria-label="breadcrumb" class="mb-3">
+    <ol class="breadcrumb small mb-0">
+      <li class="breadcrumb-item"><a href="{% url 'home' %}" class="text-pk-green text-decoration-none">Home</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'properties:listings' %}" class="text-pk-green text-decoration-none">Properties</a></li>
+      <li class="breadcrumb-item"><a href="{% url 'properties:property_detail' property.slug %}" class="text-pk-green text-decoration-none">{{ property.title|truncatechars:28 }}</a></li>
+      <li class="breadcrumb-item active" aria-current="page">Book &amp; Reserve</li>
+    </ol>
+  </nav>
+
+  <div class="row g-4 align-items-start">
+
+    <!-- Left Column: Booking & Token Form -->
+    <div class="col-12 col-lg-7">
+      <div class="checkout-card shadow-sm p-3 p-md-4">
+        <div class="d-flex align-items-center justify-content-between flex-wrap gap-2 pb-3 mb-3 border-bottom">
+          <div>
+            <span class="badge gold-badge fw-semibold mb-1"><i class="fa-solid fa-shield-halved me-1"></i>Verified Booking</span>
+            <h1 class="h4 fw-bold text-pk-green mb-0">Book Site Visit or Token Hold</h1>
+          </div>
+          <a href="{% url 'properties:property_detail' property.slug %}" class="btn btn-outline-secondary btn-sm">
+            <i class="fa-solid fa-arrow-left me-1"></i>Back
+          </a>
+        </div>
+
+        <form method="POST" action="{% url 'properties:inquiry_checkout' property.slug %}" id="inquiryForm">
+          {% csrf_token %}
+
+          <!-- Applicant Details -->
+          <h6 class="fw-bold text-dark mb-3"><i class="fa-solid fa-user-check text-pk-green me-2"></i>1. Buyer / Applicant Details</h6>
+          <div class="row g-3 mb-4">
+            <div class="col-12 col-md-6">
+              <label for="full_name" class="form-label small fw-semibold">Full Name <span class="text-danger">*</span></label>
+              <input type="text" class="form-control" id="full_name" name="full_name" placeholder="e.g. Muhammad Ahmed" required>
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="phone" class="form-label small fw-semibold">Mobile / WhatsApp Number <span class="text-danger">*</span></label>
+              <input type="tel" class="form-control" id="phone" name="phone" placeholder="03XX-XXXXXXX" required>
+              <div class="form-text" style="font-size:0.75rem;">Used to track your booking status online.</div>
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="email" class="form-label small fw-semibold">Email Address <span class="text-danger">*</span></label>
+              <input type="email" class="form-control" id="email" name="email" placeholder="name@example.com" required>
+            </div>
+            <div class="col-12 col-md-6">
+              <label for="preferred_visit_date" class="form-label small fw-semibold">Preferred Site Visit Date</label>
+              <input type="date" class="form-control" id="preferred_visit_date" name="preferred_visit_date">
+            </div>
+            <div class="col-12">
+              <label for="message" class="form-label small fw-semibold">Notes / Plot or Shop Preferences</label>
+              <textarea class="form-control" id="message" name="message" rows="2" placeholder="Mention plot/shop number, corner preference, or financing questions..."></textarea>
+            </div>
+          </div>
+
+          <!-- Booking Type Selection -->
+          <h6 class="fw-bold text-dark mb-3"><i class="fa-solid fa-wallet text-pk-green me-2"></i>2. Choose Booking Mode</h6>
+          <div class="row g-2 mb-3">
+            <div class="col-12 col-sm-6">
+              <label class="payment-option-box active d-block h-100" id="optVisitBox" for="payTokenNo">
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="radio" name="pay_token" id="payTokenNo" value="no" checked>
+                  <span class="form-check-label fw-bold text-dark">Free Site Visit / Inquiry</span>
+                </div>
+                <p class="small text-muted mb-0">Schedule an advisor call or physical visit with PKR 0 upfront.</p>
+              </label>
+            </div>
+            <div class="col-12 col-sm-6">
+              <label class="payment-option-box d-block h-100" id="optTokenBox" for="payTokenYes">
+                <div class="form-check mb-1">
+                  <input class="form-check-input" type="radio" name="pay_token" id="payTokenYes" value="yes">
+                  <span class="form-check-label fw-bold text-pk-green">Pay Online Token (JazzCash)</span>
+                </div>
+                <p class="small text-muted mb-0">Lock this plot/shop temporarily with a refundable token deposit.</p>
+              </label>
+            </div>
+          </div>
+
+          <!-- Token Amount Section (Shown when Pay Token is selected) -->
+          <div id="tokenAmountSection" class="p-3 rounded-3 bg-light border mb-4 d-none">
+            <label for="token_amount" class="form-label small fw-bold text-dark mb-2">
+              Select or Enter Token Amount (PKR) <span class="text-danger">*</span>
+            </label>
+            <div class="d-flex flex-wrap gap-2 mb-2">
+              <button type="button" class="btn btn-outline-success btn-sm preset-btn active" data-amount="25000">PKR 25,000</button>
+              <button type="button" class="btn btn-outline-success btn-sm preset-btn" data-amount="50000">PKR 50,000</button>
+              <button type="button" class="btn btn-outline-success btn-sm preset-btn" data-amount="100000">PKR 100,000</button>
+            </div>
+            <div class="input-group">
+              <span class="input-group-text fw-bold bg-white">PKR</span>
+              <input type="number" class="form-control fw-bold" id="token_amount" name="token_amount" value="0" min="0" step="500">
+            </div>
+            <div class="small text-muted mt-2">
+              <i class="fa-solid fa-lock text-success me-1"></i>100% refundable per <a href="{% url 'properties:policy' %}" class="text-pk-green">PakHavens Token Policy</a> if deal does not mature after verification.
+            </div>
+          </div>
+
+          <!-- Terms Agreement -->
+          <div class="form-check mb-4">
+            <input class="form-check-input" type="checkbox" id="agreeTerms" required>
+            <label class="form-check-label small text-muted" for="agreeTerms">
+              I confirm my contact details are accurate and agree to the <a href="{% url 'properties:policy' %}" class="text-pk-green">Privacy &amp; Token Policy</a>.
+            </label>
+          </div>
+
+          <!-- Submit Button -->
+          <button type="submit" class="btn btn-pk-green w-100 py-2 fw-bold fs-6 shadow-sm" id="submitBtn">
+            <i class="fa-solid fa-calendar-check me-2"></i>Confirm Free Site Visit
+          </button>
+        </form>
+      </div>
+    </div>
+
+    <!-- Right Column: Property Summary Card -->
+    <div class="col-12 col-lg-5">
+      <div class="summary-card shadow-sm overflow-hidden">
+        <div class="position-relative" style="height: 190px; background: #f1f3f5;">
+          {% if property.main_image %}
+            <img src="{{ property.main_image.url }}" alt="{{ property.title }}" class="w-100 h-100 object-fit-cover">
+          {% else %}
+            <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted small">No Photo Available</div>
+          {% endif %}
+          <span class="badge bg-pk-green position-absolute top-0 start-0 m-2 text-uppercase">{{ property.get_purpose_display }}</span>
+          <span class="badge bg-dark position-absolute bottom-0 end-0 m-2">{{ property.area_size }} {{ property.get_area_unit_display }}</span>
+        </div>
+
+        <div class="p-3 p-md-4">
+          <div class="small text-uppercase fw-bold text-muted mb-1">{{ property.get_property_type_display }}</div>
+          <h5 class="fw-bold text-dark mb-1">{{ property.title }}</h5>
+          <p class="small text-muted mb-3">
+            <i class="fa-solid fa-location-dot text-pk-green me-1"></i>
+            {% if property.society %}{{ property.society.name }}, {% endif %}{{ property.city.name }}
+            {% if property.location_detail %} — {{ property.location_detail }}{% endif %}
+          </p>
+
+          <div class="p-3 rounded-3 bg-light border mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="small text-muted">Total Demand Price</span>
+              <span class="fw-bold text-pk-green fs-5">PKR {{ property.price }}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <span class="small fw-semibold text-dark">Payable Now</span>
+              <span class="fw-bold text-dark" id="payableNowDisplay">PKR 0 (Free Visit)</span>
+        <div class="position-relative" style="height: 190px; background: #f1f3f5;">
+          {% if property.main_image %}
+            <img src="{{ property.main_image.url }}" alt="{{ property.title }}" class="w-100 h-100 object-fit-cover">
+          {% else %}
+            <div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted small">No Photo Available</div>
+          {% endif %}
+          <span class="badge bg-pk-green position-absolute top-0 start-0 m-2 text-uppercase">{{ property.get_purpose_display }}</span>
+          <span class="badge bg-dark position-absolute bottom-0 end-0 m-2">{{ property.area_size }} {{ property.get_area_unit_display }}</span>
+        </div>
+
+        <div class="p-3 p-md-4">
+          <div class="small text-uppercase fw-bold text-muted mb-1">{{ property.get_property_type_display }}</div>
+          <h5 class="fw-bold text-dark mb-1">{{ property.title }}</h5>
+          <p class="small text-muted mb-3">
+            <i class="fa-solid fa-location-dot text-pk-green me-1"></i>
+            {% if property.society %}{{ property.society.name }}, {% endif %}{{ property.city.name }}
+            {% if property.location_detail %} — {{ property.location_detail }}{% endif %}
+          </p>
+
+          <div class="p-3 rounded-3 bg-light border mb-3">
+            <div class="d-flex justify-content-between align-items-center mb-1">
+              <span class="small text-muted">Total Demand Price</span>
+              <span class="fw-bold text-pk-green fs-5">PKR {{ property.price }}</span>
+            </div>
+            <div class="d-flex justify-content-between align-items-center pt-2 border-top">
+              <span class="small fw-semibold text-dark">Payable Now</span>
+              <span class="fw-bold text-dark" id="payableNowDisplay">PKR 0 (Free Visit)</span>
+            </div>
+          </div>
+
+          <ul class="list-unstyled small text-secondary mb-0 d-flex flex-column gap-2">
+            <li><i class="fa-solid fa-circle-check text-success me-2"></i>Instant Tracking ID issued upon submission</li>
+            <li><i class="fa-solid fa-circle-check text-success me-2"></i>NDC &amp; registry file verification support</li>
+            <li><i class="fa-solid fa-circle-check text-success me-2"></i>24/7 live status check via <a href="{% url 'properties:tracker' %}" class="text-pk-green text-decoration-none fw-semibold">Track Booking</a></li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+{% endblock %}
+
+{% block extra_js %}
+<script>
+  document.addEventListener('DOMContentLoaded', function () {
+    const payNo = document.getElementById('payTokenNo');
+    const payYes = document.getElementById('payTokenYes');
+    const optVisitBox = document.getElementById('optVisitBox');
+    const optTokenBox = document.getElementById('optTokenBox');
+    const tokenSection = document.getElementById('tokenAmountSection');
+    const tokenInput = document.getElementById('token_amount');
+    const submitBtn = document.getElementById('submitBtn');
+    const payableDisplay = document.getElementById('payableNowDisplay');
+    const presetBtns = document.querySelectorAll('.preset-btn');
+    const dateInput = document.getElementById('preferred_visit_date');
+
+    // Prevent selecting past dates
+    if (dateInput) {
+      dateInput.min = new Date().toISOString().split('T')[0];
+    }
+
+    function updateSummary() {
+      if (payYes.checked) {
+        optTokenBox.classList.add('active');
+        optVisitBox.classList.remove('active');
+        tokenSection.classList.remove('d-none');
+        if (Number(tokenInput.value) <= 0) {
+          tokenInput.value = 25000;
+        }
+        tokenInput.min = 1000;
+        const formatted = Number(tokenInput.value || 0).toLocaleString();
+        payableDisplay.textContent = 'PKR ' + formatted + ' (JazzCash)';
+        submitBtn.innerHTML = '<i class="fa-solid fa-lock me-2"></i>Proceed to JazzCash (PKR ' + formatted + ')';
+      } else {
+        optVisitBox.classList.add('active');
+        optTokenBox.classList.remove('active');
+        tokenSection.classList.add('d-none');
+        tokenInput.min = 0;
+        tokenInput.value = 0;
+        payableDisplay.textContent = 'PKR 0 (Free Visit)';
+        submitBtn.innerHTML = '<i class="fa-solid fa-calendar-check me-2"></i>Confirm Free Site Visit';
+      }
+    }
+
+    payNo.addEventListener('change', updateSummary);
+    payYes.addEventListener('change', updateSummary);
+
+    presetBtns.forEach(btn => {
+      btn.addEventListener('click', function () {
+        presetBtns.forEach(b => b.classList.remove('active'));
+        this.classList.add('active');
+        tokenInput.value = this.dataset.amount;
+        updateSummary();
+      });
+    });
+
+    tokenInput.addEventListener('input', function () {
+      presetBtns.forEach(b => {
+        b.classList.toggle('active', b.dataset.amount === tokenInput.value);
+      });
+      updateSummary();
+    });
+  });
+</script>
+{% endblock %}

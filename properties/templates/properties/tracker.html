@@ -1,0 +1,205 @@
+{% extends 'properties/basic.html' %}
+{% block title %}Track Your Booking &amp; Token Status | PakHavens{% endblock %}
+
+{% block extra_css %}
+<style>
+  .tracker-card {
+    border: 1px solid #e2e8f0;
+    border-top: 4px solid var(--pk-green);
+    border-radius: 14px;
+    background: #fff;
+  }
+  .step-timeline {
+    position: relative;
+    padding-left: 2rem;
+  }
+  .step-timeline::before {
+    content: "";
+    position: absolute;
+    left: 0.65rem;
+    top: 0.25rem;
+    bottom: 0.25rem;
+    width: 2px;
+    background-color: #dee2e6;
+  }
+  .step-item {
+    position: relative;
+    padding-bottom: 1.25rem;
+  }
+  .step-item:last-child {
+    padding-bottom: 0;
+  }
+  .step-dot {
+    position: absolute;
+    left: -1.78rem;
+    top: 0.15rem;
+    width: 1.1rem;
+    height: 1.1rem;
+    border-radius: 50%;
+    background: #fff;
+    border: 3px solid #ced4da;
+    z-index: 1;
+  }
+  .step-item.done .step-dot {
+    background: var(--pk-green);
+    border-color: var(--pk-green);
+  }
+  .step-item.active .step-dot {
+    background: var(--pk-gold);
+    border-color: var(--pk-green);
+    box-shadow: 0 0 0 3px rgba(212, 175, 55, 0.3);
+  }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4 my-md-5 px-3">
+  <div class="row justify-content-center">
+    <div class="col-12 col-md-8 col-lg-6">
+
+      <!-- Search Card -->
+      <div class="tracker-card shadow-sm p-3 p-md-4 mb-4">
+        <div class="text-center mb-3">
+          <span class="badge bg-warning text-dark fw-bold mb-1">24/7 LIVE APPLICATION TRACKER</span>
+          <h1 class="h4 fw-bold text-pk-green mb-1">Track Site Visit or Token Hold</h1>
+          <p class="small text-muted mb-0">Enter your PakHavens Tracking ID and registered phone number to check live progress.</p>
+        </div>
+
+        {% if error %}
+        <div class="alert alert-danger small py-2 mb-3" role="alert">
+          <i class="fa-solid fa-circle-exclamation me-1"></i> {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="GET" action="{% url 'properties:tracker' %}" class="row g-2">
+          <div class="col-12 col-sm-6">
+            <label for="tracking_id" class="form-label small fw-semibold mb-1">Tracking ID</label>
+            <input type="text" class="form-control font-monospace text-uppercase" id="tracking_id" name="tracking_id"
+                   value="{{ request.GET.tracking_id|default:'' }}" placeholder="e.g. PKH-84920" required>
+          </div>
+          <div class="col-12 col-sm-6">
+            <label for="phone" class="form-label small fw-semibold mb-1">Registered Phone</label>
+            <input type="tel" class="form-control" id="phone" name="phone"
+                   value="{{ request.GET.phone|default:'' }}" placeholder="03XX-XXXXXXX" required>
+          </div>
+          <div class="col-12 mt-3">
+            <button type="submit" class="btn btn-pk-green w-100 fw-bold py-2">
+              <i class="fa-solid fa-magnifying-glass me-1"></i>Check Application Status
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Result Card (Shown when an inquiry is found) -->
+      {% if inquiry %}
+      <div class="card border-0 shadow-sm rounded-4 overflow-hidden">
+        <div class="bg-pk-green text-white p-3 d-flex justify-content-between align-items-center flex-wrap gap-2">
+          <div>
+            <div class="small opacity-75">Tracking ID</div>
+            <div class="fw-bold font-monospace fs-5">{{ inquiry.tracking_id }}</div>
+          </div>
+          <div class="text-end">
+            <span class="badge bg-warning text-dark fw-bold text-uppercase px-3 py-2">
+              {{ inquiry.get_status_display|default:inquiry.status }}
+            </span>
+          </div>
+        </div>
+
+        <div class="p-3 p-md-4 bg-white">
+          <!-- Property Info -->
+          <div class="d-flex justify-content-between align-items-start gap-2 pb-3 mb-3 border-bottom">
+            <div>
+              <div class="small text-uppercase fw-bold text-muted">{{ inquiry.property.get_property_type_display }}</div>
+              <h5 class="fw-bold text-dark mb-1">
+                <a href="{% url 'properties:property_detail' inquiry.property.slug %}" class="text-dark text-decoration-none">
+                  {{ inquiry.property.title }}
+                </a>
+              </h5>
+              <div class="small text-muted">
+                <i class="fa-solid fa-location-dot text-pk-green me-1"></i>
+                {% if inquiry.property.society %}{{ inquiry.property.society.name }}, {% endif %}{{ inquiry.property.city.name }}
+              </div>
+            </div>
+            <div class="text-end">
+              <div class="small text-muted">Token Deposit</div>
+              <div class="fw-bold text-pk-green">
+                {% if inquiry.is_paid %}
+                  PKR {{ inquiry.token_amount }}
+                {% elif inquiry.token_amount > 0 %}
+                  <span class="text-danger">PKR {{ inquiry.token_amount }} (Unpaid)</span>
+                {% else %}
+                  PKR 0 (Visit)
+                {% endif %}
+              </div>
+            </div>
+          </div>
+
+          <!-- Unpaid Token Alert Banner (if user selected token hold but payment wasn't completed yet) -->
+          {% if inquiry.token_amount > 0 and not inquiry.is_paid %}
+          <div class="alert alert-warning d-flex flex-column flex-sm-row align-items-sm-center justify-content-between gap-2 py-2 px-3 mb-3 small">
+            <div>
+              <i class="fa-solid fa-triangle-exclamation me-1"></i>
+              <strong>Token Payment Pending:</strong> Complete your PKR {{ inquiry.token_amount }} deposit to lock this plot/shop.
+            </div>
+            <a href="{% url 'properties:redirect_jazzcash' inquiry.tracking_id %}" class="btn btn-dark btn-sm fw-bold flex-shrink-0">
+              Pay Now
+            </a>
+          </div>
+          {% endif %}
+
+          <!-- Progress Timeline -->
+          <h6 class="fw-bold text-dark mb-3">Application Progress</h6>
+          <div class="step-timeline mb-4">
+            <div class="step-item done">
+              <span class="step-dot"></span>
+              <div class="fw-bold small text-dark">1. Request &amp; Details Submitted</div>
+              <div class="small text-muted">Logged for {{ inquiry.full_name }} ({{ inquiry.created_at|date:"M d, Y" }})</div>
+            </div>
+
+            <div class="step-item {% if inquiry.token_amount == 0 or inquiry.is_paid %}done{% else %}active{% endif %}">
+              <span class="step-dot"></span>
+              <div class="fw-bold small text-dark">
+                {% if inquiry.token_amount > 0 %}2. Token Payment Verification{% else %}2. Free Site Visit Scheduled{% endif %}
+              </div>
+              <div class="small text-muted">
+                {% if inquiry.is_paid %}
+                  Payment Status: <strong class="text-success text-uppercase">Paid</strong>
+                  {% if inquiry.jazzcash_txn_ref %}(Ref: <span class="font-monospace">{{ inquiry.jazzcash_txn_ref }}</span>){% endif %}
+                {% elif inquiry.token_amount > 0 %}
+                  Payment Status: <strong class="text-danger text-uppercase">Pending / Unpaid</strong>
+                {% else %}
+                  Preferred Date: {{ inquiry.preferred_visit_date|default:"Advisor will confirm time" }}
+                {% endif %}
+              </div>
+            </div>
+
+            <div class="step-item {% if inquiry.status == 'verified' or inquiry.status == 'completed' %}done{% elif inquiry.status == 'in_progress' or inquiry.status == 'token_paid' %}active{% endif %}">
+              <span class="step-dot"></span>
+              <div class="fw-bold small text-dark">3. NDC &amp; File Verification</div>
+              <div class="small text-muted">Physical plot/shop inspection and authority document check.</div>
+            </div>
+
+            <div class="step-item {% if inquiry.status == 'completed' %}done{% endif %}">
+              <span class="step-dot"></span>
+              <div class="fw-bold small text-dark">4. Deal Finalization / Transfer</div>
+              <div class="small text-muted">Biometric transfer or official allotment completion.</div>
+            </div>
+          </div>
+
+          <!-- Support Footer -->
+          <div class="p-3 rounded-3 bg-light border d-flex flex-column flex-sm-row justify-content-between align-items-center gap-2">
+            <div class="small text-muted text-center text-sm-start">
+              Need help with your file or visit timing?
+            </div>
+            <a href="{% url 'properties:contact' %}" class="btn btn-outline-success btn-sm fw-semibold">
+              <i class="fa-solid fa-headset me-1"></i>Contact Advisor
+            </a>
+          </div>
+        </div>
+      </div>
+      {% endif %}
+
+    </div>
+  </div>
+</div>
+{% endblock %}

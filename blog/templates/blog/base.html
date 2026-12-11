@@ -1,0 +1,136 @@
+{% extends 'properties/basic.html' %}
+
+{% block title %}Area Guides &amp; Real Estate Blog | PakHavens{% endblock %}
+
+{% block extra_css %}
+<style>
+.blog-hero{background:linear-gradient(135deg,#01411C 0%,#025927 100%);color:#fff;border-radius:16px}
+.gold-accent{color:#D4AF37}
+.blog-card{border:1px solid #e0e0e0;border-radius:12px;overflow:hidden;background:#fff;transition:.2s ease;height:100%;display:flex;flex-direction:column}
+.blog-card:hover{transform:translateY(-4px);box-shadow:0 8px 20px rgba(0,0,0,.08)}
+.blog-img-box{position:relative;width:100%;height:210px;background:#f1f3f5;overflow:hidden}
+.blog-img-box img{width:100%;height:100%;object-fit:cover;transition:.3s ease}
+.blog-card:hover .blog-img-box img{transform:scale(1.04)}
+.badge-cat{position:absolute;top:12px;left:12px;background:#01411C;color:#D4AF37;font-size:.75rem;font-weight:700;padding:5px 10px;border-radius:6px;text-transform:uppercase}
+.guide-chip{background:#fff;border:1px solid #dee2e6;border-radius:50rem;padding:6px 16px;font-size:.85rem;font-weight:600;color:#01411C;text-decoration:none;transition:.2s}
+.guide-chip:hover,.guide-chip.active{background:#01411C;color:#fff;border-color:#01411C}
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-4">
+    <!-- Hero Header -->
+    <div class="blog-hero p-4 p-md-5 mb-4 shadow-sm">
+        <span class="badge bg-warning text-dark fw-bold mb-2 px-3 py-2">MARKET INSIGHTS &amp; SOCIETY GUIDES</span>
+        <h1 class="display-6 fw-bold mb-2">Pakistan Real Estate <span class="gold-accent">Area Guides &amp; Blog</span></h1>
+        <p class="text-light opacity-75 mb-0">In-depth investment guides, development updates, and plot price trends for DHA, Bahria Town, and CDA/LDA/MDA housing schemes.</p>
+    </div>
+
+    <!-- Quick City / Topic Filter Chips -->
+    <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-4">
+        <div class="d-flex flex-wrap gap-2">
+            <a href="{% url 'blog:blog_home' %}" class="guide-chip {% if not request.GET.city %}active{% endif %}">All Guides</a>
+            <a href="?city=Bahawalpur" class="guide-chip {% if request.GET.city == 'Bahawalpur' %}active{% endif %}">DHA Bahawalpur</a>
+            <a href="?city=Lahore" class="guide-chip {% if request.GET.city == 'Lahore' %}active{% endif %}">DHA &amp; Bahria Lahore</a>
+            <a href="?city=Islamabad" class="guide-chip {% if request.GET.city == 'Islamabad' %}active{% endif %}">Islamabad Sectors</a>
+            <a href="?city=Karachi" class="guide-chip {% if request.GET.city == 'Karachi' %}active{% endif %}">Karachi</a>
+            <a href="?city=Multan" class="guide-chip {% if request.GET.city == 'Multan' %}active{% endif %}">DHA Multan</a>
+        </div>
+    </div>
+
+    <!-- Blog Posts Grid -->
+    <div class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+        {% for post in posts %}
+        <div class="col">
+            <div class="blog-card">
+                <div class="blog-img-box">
+                    {% if post.image or post.thumbnail %}
+                        <img src="{% if post.image %}{{ post.image.url }}{% else %}{{ post.thumbnail.url }}{% endif %}" alt="{{ post.title }}" loading="lazy">
+                    {% else %}
+                        <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center text-muted bg-light">
+                            <i class="fa-solid fa-newspaper fs-2 mb-2 text-pk-green opacity-50"></i>
+                            <span class="small">PakHavens Area Guide</span>
+                        </div>
+                    {% endif %}
+                    <span class="badge-cat">{{ post.category|default:"Area Guide" }}</span>
+                </div>
+
+                <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                    <div>
+                        <div class="text-muted small mb-1">
+                            <i class="fa-regular fa-calendar me-1"></i>{{ post.created_at|date:"d M Y" }}
+                            {% if post.city %}<span class="ms-2"><i class="fa-solid fa-location-dot me-1"></i>{{ post.city }}</span>{% endif %}
+                        </div>
+                        <h5 class="fw-bold text-dark mb-2">{{ post.title }}</h5>
+                        <p class="text-muted small mb-3">{{ post.excerpt|default:post.content|truncatewords:22 }}</p>
+                    </div>
+
+                    <div class="pt-2 border-top d-flex justify-content-between align-items-center">
+                        <span class="small text-secondary fw-semibold">By PakHavens Research</span>
+                        <a href="{% url 'blog:blog_detail' post.slug %}" class="btn btn-pk-green btn-sm fw-semibold">Read Guide &rarr;</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        {% empty %}
+        <!-- Default Featured Guides if no DB posts exist yet -->
+        <div class="col">
+            <div class="blog-card">
+                <div class="blog-img-box">
+                    <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center bg-pk-green text-white p-3 text-center">
+                        <i class="fa-solid fa-city fs-1 gold-accent mb-2"></i>
+                        <span class="fw-bold">DHA Bahawalpur Guide</span>
+                    </div>
+                    <span class="badge-cat">Bahawalpur</span>
+                </div>
+                <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-2">DHA Bahawalpur Sector-Wise Investment Guide (2026)</h5>
+                        <p class="text-muted small mb-3">Compare possession plots, 10 Marla &amp; 1 Kanal file rates, and commercial opportunities in Sector A, B, C, and D.</p>
+                    </div>
+                    <a href="{% url 'properties:listings' %}" class="btn btn-outline-success btn-sm fw-semibold w-100">Explore Bahawalpur Plots</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="blog-card">
+                <div class="blog-img-box">
+                    <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center bg-pk-green text-white p-3 text-center">
+                        <i class="fa-solid fa-file-shield fs-1 gold-accent mb-2"></i>
+                        <span class="fw-bold">Buyer Checklist</span>
+                    </div>
+                    <span class="badge-cat">Legal Tips</span>
+                </div>
+                <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-2">How to Verify Plot Files &amp; NDC Before Paying Token</h5>
+                        <p class="text-muted small mb-3">Step-by-step checklist for local and overseas Pakistanis to verify allotment letters, society NOCs, and transfer procedures.</p>
+                    </div>
+                    <a href="{% url 'properties:policy' %}" class="btn btn-outline-success btn-sm fw-semibold w-100">Read Token Policy</a>
+                </div>
+            </div>
+        </div>
+
+        <div class="col">
+            <div class="blog-card">
+                <div class="blog-img-box">
+                    <div class="w-100 h-100 d-flex flex-column align-items-center justify-content-center bg-pk-green text-white p-3 text-center">
+                        <i class="fa-solid fa-chart-line fs-1 gold-accent mb-2"></i>
+                        <span class="fw-bold">Lahore &amp; Islamabad</span>
+                    </div>
+                    <span class="badge-cat">Market Trends</span>
+                </div>
+                <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
+                    <div>
+                        <h5 class="fw-bold text-dark mb-2">Top 5 Marla &amp; 10 Marla Societies for Rental Yield</h5>
+                        <p class="text-muted small mb-3">Discover high-demand residential blocks in DHA Lahore, Bahria Town, and Islamabad offering steady monthly rental returns.</p>
+                    </div>
+                    <a href="{% url 'properties:search' %}" class="btn btn-outline-success btn-sm fw-semibold w-100">Search Houses &amp; Plots</a>
+                </div>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endblock %}

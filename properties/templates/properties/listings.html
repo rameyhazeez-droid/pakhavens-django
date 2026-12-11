@@ -1,0 +1,222 @@
+{% extends 'properties/basic.html' %}
+{% block title %}All Properties for Sale &amp; Rent | PakHavens{% endblock %}
+
+{% block extra_css %}
+<link href="https://googleapis.com" rel="stylesheet">
+<style>
+  .promo-banner {
+    background: linear-gradient(135deg, #01411C 0%, #025927 100%);
+    color: #fff;
+    border-radius: 10px;
+    border-left: 4px solid #D4AF37;
+    padding: 0.65rem 0.85rem;
+  }
+  @media (min-width: 768px) {
+    .promo-banner {
+      padding: 0.9rem 1.25rem;
+      border-left: none;
+      border-bottom: 3px solid #D4AF37;
+    }
+  }
+  .gold-text { color: #D4AF37; }
+  .dha-hero-tag {
+    font-size: 0.72rem;
+    font-weight: 800;
+    letter-spacing: 0.6px;
+    color: #D4AF37;
+    text-transform: uppercase;
+  }
+  .promo-title {
+    font-size: 0.92rem;
+    line-height: 1.25;
+  }
+  @media (min-width: 768px) {
+    .promo-title { font-size: 1.1rem; }
+  }
+  .dha-mini-tag { font-size: .82rem; font-weight: 900; letter-spacing: .5px; color: #01411C; text-transform: uppercase; }
+  .urdu-headline {
+    font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif;
+    direction: rtl;
+    text-align: right;
+    line-height: 1.8;
+    font-size: 0.78rem;
+    font-weight: 700;
+  }
+  @media (min-width: 768px) {
+    .urdu-headline { font-size: 0.88rem; line-height: 2; }
+  }
+  .urdu-mini { font-family: 'Noto Nastaliq Urdu', 'Jameel Noori Nastaleeq', serif; direction: rtl; text-align: right; line-height: 1.9; font-size: .78rem; font-weight: 700; color: #111827; }
+  .promo-urdu-col {
+    border-top: 1px solid rgba(255, 255, 255, .15);
+    padding-top: 0.35rem;
+    margin-top: 0.35rem;
+  }
+  @media (min-width: 992px) {
+    .promo-urdu-col {
+      border-top: none;
+      border-left: 1px solid rgba(255, 255, 255, .2);
+      padding-top: 0;
+      margin-top: 0;
+      padding-left: 1rem;
+    }
+  }
+  .promo-btn {
+    font-size: 0.72rem;
+    padding: 0.2rem 0.6rem;
+    border-radius: 5px;
+  }
+  .ad-card { border: none; border-radius: 10px; border-top: 3px solid #01411C; background: #fff; transition: .2s ease; height: 100%; }
+  .ad-card.gold { border-top-color: #D4AF37; }
+  .ad-card:hover { transform: translateY(-3px); box-shadow: 0 6px 16px rgba(0, 0, 0, .08); }
+  .property-card { border: 1px solid #e0e0e0; border-radius: 12px; overflow: hidden; background: #fff; transition: .2s ease; height: 100%; display: flex; flex-direction: column; }
+  .property-card:hover { transform: translateY(-4px); box-shadow: 0 8px 20px rgba(0, 0, 0, .08); }
+  .property-img-box { position: relative; width: 100%; height: 210px; background: #f1f3f5; overflow: hidden; }
+  .property-img-box img { width: 100%; height: 100%; object-fit: cover; transition: .3s ease; }
+  .property-card:hover .property-img-box img { transform: scale(1.04); }
+  .badge-purpose { position: absolute; top: 10px; left: 10px; background: #01411C; color: #fff; font-size: .72rem; font-weight: 700; padding: 4px 9px; border-radius: 6px; text-transform: uppercase; }
+  .badge-area { position: absolute; bottom: 10px; right: 10px; background: rgba(0, 0, 0, .75); color: #fff; font-size: .75rem; font-weight: 600; padding: 4px 9px; border-radius: 6px; }
+</style>
+{% endblock %}
+
+{% block content %}
+<div class="container my-3 my-md-4 px-3">
+
+  {% if banner %}
+  <div class="card border-0 shadow-sm overflow-hidden mb-2 mb-md-3 rounded-3 position-relative">
+    <img src="{{ banner.image.url }}" alt="{{ banner.title }}" class="w-100" style="max-height:360px;object-fit:cover;">
+    <div class="position-absolute bottom-0 start-0 w-100 p-3 p-md-4 text-white" style="background:linear-gradient(transparent,rgba(0,0,0,.85));">
+      <h2 class="h4 h2-md fw-bold mb-1">{{ banner.title }}</h2>
+      {% if banner.subtitle %}<p class="small mb-2 d-none d-sm-block">{{ banner.subtitle }}</p>{% endif %}
+      {% if banner.link_url %}<a href="{{ banner.link_url }}" class="btn btn-warning btn-sm fw-bold">Explore Listings</a>{% endif %}
+    </div>
+  </div>
+  {% endif %}
+
+  <!-- Sleek Slim Promotional Strip -->
+  <div id="promoCarousel" class="carousel slide promo-banner mb-3 shadow-sm" data-bs-ride="carousel">
+    <div class="carousel-inner">
+
+      <!-- Slide 1 -->
+      <div class="carousel-item active">
+        <div class="row align-items-center g-1 g-lg-2">
+          <div class="col-12 col-lg-7">
+            <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+              <span class="dha-hero-tag">DHA BAHAWALPUR</span>
+              <span class="badge bg-warning text-dark fw-bold" style="font-size:0.62rem;padding:2px 6px;">TILL APR 30, 2027</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div>
+                <h3 class="promo-title fw-bold mb-0">Save Lakhs: <span class="gold-text">100% Dev Waiver</span></h3>
+                <p class="small text-light opacity-75 mb-0 d-none d-md-block" style="font-size:0.78rem;">Build in Sectors A, B, C, D, F, N &amp; Orchard Enclave by April 30, 2027.</p>
+              </div>
+              <div class="d-flex align-items-center gap-1">
+                <a href="{% url 'properties:listings' %}" class="btn btn-warning fw-bold promo-btn">Plots</a>
+                <a href="{% url 'blog:blog_home' %}" class="btn btn-outline-light fw-semibold promo-btn d-none d-sm-inline-block">Policy</a>
+                <button class="btn btn-outline-warning promo-btn px-2" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="btn btn-outline-warning promo-btn px-2" type="button" data-bs-target="#promoCarousel" data-bs-slide="next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-5 promo-urdu-col">
+            <div class="urdu-headline gold-text mb-0 text-truncate" dir="rtl" lang="ur">DHA بہاولپور: گھر بنائیں، ڈیولپمنٹ چارجز پر 100% چھوٹ!</div>
+            <p class="urdu-headline text-white mb-0 d-none d-md-block" dir="rtl" lang="ur" style="font-size:0.76rem;">30 اپریل 2027 تک تعمیر مکمل کریں اور لاکھوں روپے بچائیں۔</p>
+          </div>
+        </div>
+      </div>
+
+      <!-- Slide 2 -->
+      <div class="carousel-item">
+        <div class="row align-items-center g-1 g-lg-2">
+          <div class="col-12 col-lg-7">
+            <div class="d-flex align-items-center flex-wrap gap-2 mb-1">
+              <span class="dha-hero-tag">DHA BAHAWALPUR</span>
+              <span class="badge bg-warning text-dark fw-bold" style="font-size:0.62rem;padding:2px 6px;">DEC 2026 OFFER</span>
+            </div>
+            <div class="d-flex flex-wrap align-items-center justify-content-between gap-2">
+              <div>
+                <h3 class="promo-title fw-bold mb-0">Year-End Relief: <span class="gold-text">10% Instant Rebate</span></h3>
+                <p class="small text-light opacity-75 mb-0 d-none d-md-block" style="font-size:0.78rem;">10% rebate on 2027 advance maintenance &amp; 80/20 incentive till Dec 31, 2026.</p>
+              </div>
+              <div class="d-flex align-items-center gap-1">
+                <a href="{% url 'properties:search' %}" class="btn btn-warning fw-bold promo-btn">Search</a>
+                <a href="{% url 'properties:contact' %}" class="btn btn-outline-light fw-semibold promo-btn d-none d-sm-inline-block">Advisor</a>
+                <button class="btn btn-outline-warning promo-btn px-2" type="button" data-bs-target="#promoCarousel" data-bs-slide="prev" aria-label="Previous"><i class="fa-solid fa-chevron-left"></i></button>
+                <button class="btn btn-outline-warning promo-btn px-2" type="button" data-bs-target="#promoCarousel" data-bs-slide="next" aria-label="Next"><i class="fa-solid fa-chevron-right"></i></button>
+              </div>
+            </div>
+          </div>
+          <div class="col-12 col-lg-5 promo-urdu-col">
+            <div class="urdu-headline gold-text mb-0 text-truncate" dir="rtl" lang="ur">DHA بہاولپور: دسمبر 2026 ریلیف پیکج — 10% فوری رعایت!</div>
+            <p class="urdu-headline text-white mb-0 d-none d-md-block" dir="rtl" lang="ur" style="font-size:0.76rem;">2027 کے ایڈوانس مینٹیننس چارجز پر 10% رعایت اور 80/20 انسینٹیو حاصل کریں۔</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4 Compact Cards -->
+  <div class="row row-cols-2 row-cols-lg-4 g-2 g-md-3 mb-4">
+    <div class="col"><div class="card ad-card gold shadow-sm p-2 p-md-3"><div class="d-flex justify-content-between align-items-center mb-1"><span class="dha-mini-tag">DHA</span><span class="badge bg-warning text-dark fw-bold" style="font-size:.65rem;">INCENTIVE-6</span></div><h6 class="fw-bold text-dark mb-1" style="font-size:.85rem;">100% Dev Waiver</h6><p class="text-muted mb-1 d-none d-sm-block" style="font-size:.76rem;">Complete construction by Apr 30, 2027 in Sectors A, B, C, D, F, N.</p><p class="urdu-mini mb-0 mt-auto pt-1 border-top" dir="rtl" lang="ur">ڈیولپمنٹ چارجز پر 100% بچت!</p></div></div>
+    <div class="col"><div class="card ad-card shadow-sm p-2 p-md-3"><div class="d-flex justify-content-between align-items-center mb-1"><span class="dha-mini-tag">DHA</span><span class="badge bg-success" style="font-size:.65rem;">DEC RELIEF</span></div><h6 class="fw-bold text-dark mb-1" style="font-size:.85rem;">10% Maint. Rebate</h6><p class="text-muted mb-1 d-none d-sm-block" style="font-size:.76rem;">Valid till Dec 31, 2026 + 80/20 incentive &amp; renewal waiver.</p><p class="urdu-mini mb-0 mt-auto pt-1 border-top" dir="rtl" lang="ur">ایڈوانس مینٹیننس پر 10% رعایت!</p></div></div>
+            <p class="urdu-headline text-white mb-0 d-none d-md-block" dir="rtl" lang="ur" style="font-size:0.76rem;">2027 کے ایڈوانس مینٹیننس چارجز پر 10% رعایت اور 80/20 انسینٹیو حاصل کریں۔</p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- 4 Compact Cards -->
+  <div class="row row-cols-2 row-cols-lg-4 g-2 g-md-3 mb-4">
+    <div class="col"><div class="card ad-card gold shadow-sm p-2 p-md-3"><div class="d-flex justify-content-between align-items-center mb-1"><span class="dha-mini-tag">DHA</span><span class="badge bg-warning text-dark fw-bold" style="font-size:.65rem;">INCENTIVE-6</span></div><h6 class="fw-bold text-dark mb-1" style="font-size:.85rem;">100% Dev Waiver</h6><p class="text-muted mb-1 d-none d-sm-block" style="font-size:.76rem;">Complete construction by Apr 30, 2027 in Sectors A, B, C, D, F, N.</p><p class="urdu-mini mb-0 mt-auto pt-1 border-top" dir="rtl" lang="ur">ڈیولپمنٹ چارجز پر 100% بچت!</p></div></div>
+    <div class="col"><div class="card ad-card shadow-sm p-2 p-md-3"><div class="d-flex justify-content-between align-items-center mb-1"><span class="dha-mini-tag">DHA</span><span class="badge bg-success" style="font-size:.65rem;">DEC RELIEF</span></div><h6 class="fw-bold text-dark mb-1" style="font-size:.85rem;">10% Maint. Rebate</h6><p class="text-muted mb-1 d-none d-sm-block" style="font-size:.76rem;">Valid till Dec 31, 2026 + 80/20 incentive &amp; renewal waiver.</p><p class="urdu-mini mb-0 mt-auto pt-1 border-top" dir="rtl" lang="ur">ایڈوانس مینٹیننس پر 10% رعایت!</p></div></div>
+    <div class="col"><div class="card ad-card gold shadow-sm p-2 p-md-3"><div class="d-flex justify-content-between align-items-center mb-1"><span class="dha-mini-tag">DHA</span><span class="badge bg-warning text-dark fw-bold" style="font-size:.65rem;">HIGH ROI</span></div><h6 class="fw-bold text-dark mb-1" style="font-size:.85rem;">Low Budget, Fast Gain</h6><p class="text-muted mb-1 d-none d-sm-block" style="font-size:.76rem;">Fraction of Lahore &amp; Multan prices with rapid growth.</p><p class="urdu-mini mb-0 mt-auto pt-1 border-top" dir="rtl" lang="ur">کم بجٹ میں تیز ترین منافع!</p></div></div>
+    <div class="col"><div class="card ad-card shadow-sm p-2 p-md-3"><div class="d-flex justify-content-between align-items-center mb-1"><span class="dha-mini-tag">DHA</span><span class="badge bg-success" style="font-size:.65rem;">OVERSEAS</span></div><h6 class="fw-bold text-dark mb-1" style="font-size:.85rem;">Verified &amp; Live Track</h6><p class="text-muted mb-1 d-none d-sm-block" style="font-size:.76rem;">NDC-verified files &amp; 24/7 online token tracking.</p><p class="urdu-mini mb-0 mt-auto pt-1 border-top" dir="rtl" lang="ur">اوورسیز کے لیے محفوظ سرمایہ کاری!</p></div></div>
+  </div>
+
+  <!-- Listings Filter Header -->
+  <div class="d-flex flex-column flex-md-row justify-content-between align-items-start align-items-md-center mb-4 gap-3">
+    <div>
+      <h2 class="h4 h2-md fw-bold text-pk-green mb-1">{% if selected_purpose == 'sale' %}Properties for Sale{% elif selected_purpose == 'rent' %}Properties for Rent{% else %}All Verified Properties{% endif %}</h2>
+      <p class="text-muted small mb-0">Showing {{ properties|length }} active listing{{ properties|length|pluralize }}</p>
+    </div>
+    <div class="d-flex flex-wrap gap-1 w-100 w-md-auto justify-content-md-end" role="group">
+      <a href="{% url 'properties:listings' %}" class="btn btn-sm flex-fill flex-md-grow-0 {% if not selected_purpose %}btn-pk-green{% else %}btn-outline-success{% endif %}">All</a>
+      <a href="{% url 'properties:listings' %}?purpose=sale" class="btn btn-sm flex-fill flex-md-grow-0 {% if selected_purpose == 'sale' %}btn-pk-green{% else %}btn-outline-success{% endif %}">For Sale</a>
+      <a href="{% url 'properties:listings' %}?purpose=rent" class="btn btn-sm flex-fill flex-md-grow-0 {% if selected_purpose == 'rent' %}btn-pk-green{% else %}btn-outline-success{% endif %}">For Rent</a>
+      <a href="{% url 'properties:search' %}" class="btn btn-sm btn-outline-dark flex-fill flex-md-grow-0">Filter</a>
+    </div>
+  </div>
+
+  <!-- Property Cards Grid -->
+  <div class="row row-cols-1 row-cols-sm-2 row-cols-lg-3 g-3 g-md-4">
+    {% for prop in properties %}
+    <div class="col">
+      <div class="property-card">
+        <div class="property-img-box">
+          <a href="{% url 'properties:property_detail' prop.slug %}">{% if prop.main_image %}<img src="{{ prop.main_image.url }}" alt="{{ prop.title }}" loading="lazy">{% else %}<div class="w-100 h-100 d-flex align-items-center justify-content-center text-muted">No Photo Available</div>{% endif %}</a>
+          <span class="badge-purpose">{{ prop.get_purpose_display }}</span>
+          <span class="badge-area">{{ prop.area_size }} {{ prop.get_area_unit_display }}</span>
+        </div>
+        <div class="p-3 d-flex flex-column flex-grow-1 justify-content-between">
+          <div>
+            <h5 class="fw-bold text-pk-green mb-1">PKR {{ prop.price }}</h5>
+            <h6 class="fw-semibold text-dark text-truncate mb-1"><a href="{% url 'properties:property_detail' prop.slug %}" class="text-dark text-decoration-none">{{ prop.title }}</a></h6>
+            <p class="text-muted small mb-2">{% if prop.society %}{{ prop.society.name }}, {% endif %}{{ prop.city.name }}</p>
+            {% if prop.bedrooms or prop.bathrooms %}<div class="d-flex flex-wrap gap-2 gap-sm-3 text-secondary small mb-3">{% if prop.bedrooms %}<span><strong>{{ prop.bedrooms }}</strong> Beds</span>{% endif %}{% if prop.bathrooms %}<span><strong>{{ prop.bathrooms }}</strong> Baths</span>{% endif %}<span>{{ prop.get_property_type_display }}</span></div>{% endif %}
+          </div>
+          <div class="d-flex gap-2 mt-2">
+            <a href="{% url 'properties:property_detail' prop.slug %}" class="btn btn-pk-green btn-sm flex-grow-1 fw-semibold py-2">View Details</a>
+            <a href="{% url 'properties:inquiry_checkout' prop.slug %}" class="btn btn-outline-success btn-sm fw-semibold py-2 px-3">Book Visit</a>
+          </div>
+        </div>
+      </div>
+    </div>
+    {% empty %}
+    <div class="col-12"><div class="alert alert-light border text-center py-5"><h5 class="fw-bold text-muted">No properties listed yet</h5><p class="small text-muted mb-3">Log into the admin panel to publish your first plot or house.</p><a href="/admin/" class="btn btn-pk-green btn-sm">Open Admin Panel</a></div></div>
+    {% endfor %}
+  </div>
+
+</div>
+{% endblock %}
