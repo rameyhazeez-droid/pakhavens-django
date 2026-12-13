@@ -1,7 +1,10 @@
-import os
 from pathlib import Path
 from dotenv import load_dotenv
 import dj_database_url
+import os
+
+
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
@@ -13,7 +16,7 @@ ALLOWED_HOSTS = os.environ.get('ALLOWED_HOSTS', '127.0.0.1,localhost,.onrender.c
 CSRF_TRUSTED_ORIGINS = [
     'https://*.onrender.com',
     'https://pakhavens.com',
-    'https://pakhavens.com',
+    'https://www.pakhavens.com',
 ]
 
 INSTALLED_APPS = [
@@ -64,12 +67,15 @@ TEMPLATES = [
 WSGI_APPLICATION = 'pakhavens.wsgi.application'
 
 # Uses SQLite locally and automatically switches to Render PostgreSQL when DATABASE_URL is set
+
 DATABASES = {
     'default': dj_database_url.config(
-        default=f"sqlite:///{BASE_DIR / 'db.sqlite3'}",
+        default=os.environ.get('DATABASE_URL', f"sqlite:///{BASE_DIR / 'db.sqlite3'}"),
         conn_max_age=600,
+        ssl_require=bool(os.environ.get('DATABASE_URL'))
     )
 }
+
 
 AUTH_PASSWORD_VALIDATORS = [
     {'NAME': 'django.contrib.auth.password_validation.UserAttributeSimilarityValidator'},
