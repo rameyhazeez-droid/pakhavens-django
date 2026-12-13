@@ -1,5 +1,6 @@
 from django.db import models
 from django.utils.text import slugify
+from cloudinary.models import CloudinaryField
 
 
 class City(models.Model):
@@ -69,7 +70,7 @@ class Property(models.Model):
     bathrooms = models.PositiveSmallIntegerField(default=0)
     location_detail = models.CharField(max_length=255, blank=True, help_text="Block, Sector, or Street details")
     desc = models.CharField(max_length=1000)
-    main_image = models.ImageField(upload_to='properties/images/', blank=True, null=True)
+    main_image = CloudinaryField('image', folder='properties/images', blank=True, null=True)
     is_featured = models.BooleanField(default=False)
     is_available = models.BooleanField(default=True)
     created_at = models.DateTimeField(auto_now_add=True)
@@ -95,7 +96,7 @@ class Property(models.Model):
 
 class PropertyImage(models.Model):
     property = models.ForeignKey(Property, on_delete=models.CASCADE, related_name='gallery_images')
-    image = models.ImageField(upload_to='properties/images/')
+    image = CloudinaryField('image', folder='properties/images')
     caption = models.CharField(max_length=150, blank=True)
 
     def __str__(self):
@@ -141,7 +142,7 @@ class Inquiry(models.Model):
 class SiteBanner(models.Model):
     title = models.CharField(max_length=150)
     subtitle = models.CharField(max_length=255, blank=True)
-    image = models.ImageField(upload_to='properties/images/')
+    image = CloudinaryField('image', folder='properties/images')
     link_url = models.CharField(max_length=255, blank=True, default='/properties/')
     is_active = models.BooleanField(default=True)
     order = models.PositiveSmallIntegerField(default=0)
