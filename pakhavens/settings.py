@@ -6,8 +6,13 @@ import cloudinary
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
+cloudinary.config(
+    cloud_name=os.environ.get('CLOUDINARY_CLOUD_NAME', 'l38dryds'),
+    api_key=os.environ.get('CLOUDINARY_API_KEY'),
+    api_secret=os.environ.get('CLOUDINARY_API_SECRET'),
+    secure=True,
+)
 
-cloudinary.config(secure=True)
 
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-pakhavens-fallback-key')
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
