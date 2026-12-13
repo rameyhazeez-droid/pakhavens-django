@@ -2,9 +2,12 @@ from pathlib import Path
 from dotenv import load_dotenv
 import dj_database_url
 import os
+import cloudinary
 
 BASE_DIR = Path(__file__).resolve().parent.parent
 load_dotenv(BASE_DIR / '.env')
+
+cloudinary.config(secure=True)
 
 SECRET_KEY = os.environ.get('SECRET_KEY', 'django-insecure-pakhavens-fallback-key')
 DEBUG = os.environ.get('DEBUG', 'True') == 'True'
@@ -23,7 +26,6 @@ INSTALLED_APPS = [
     'django.contrib.sessions',
     'django.contrib.messages',
     'django.contrib.staticfiles',
-    'cloudinary_storage',
     'cloudinary',
     'properties.apps.PropertiesConfig',
     'blog.apps.BlogConfig',
