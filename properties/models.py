@@ -69,7 +69,7 @@ class Property(models.Model):
     bedrooms = models.PositiveSmallIntegerField(default=0)
     bathrooms = models.PositiveSmallIntegerField(default=0)
     location_detail = models.CharField(max_length=255, blank=True, help_text="Block, Sector, or Street details")
-    desc = models.CharField(max_length=1000)
+    desc = models.TextField()
     main_image = CloudinaryField('image', folder='properties/images', blank=True, null=True)
     is_featured = models.BooleanField(default=False)
     is_available = models.BooleanField(default=True)
